@@ -1,0 +1,24 @@
+[package]
+name = "rendimiento-installer"
+version = "1.0.0"
+edition = "2021"
+description = "Instalador y desinstalador de Rendimiento para Windows 11"
+authors = ["Juan Gabriel Soto <juansoto1.4.94@gmail.com>"]
+license = "MIT"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "RendimientoSetup"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+incremental = false

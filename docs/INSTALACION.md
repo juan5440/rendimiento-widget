@@ -13,108 +13,201 @@ compilarlo desde el código fuente.
 | Sistema operativo | Windows 10 o Windows 11 de 64 bits (probado en Windows 11 25H2) |
 | Arquitectura | x64 (`x86_64`) |
 | Permisos | Usuario normal (sin administrador) |
-| Espacio en disco | ~350 KB (el ejecutable) + ~1 KB de configuración |
+| Espacio en disco | ~1,2 MB instalado (widget + desinstalador) + ~1 KB de configuración |
 | Memoria | ~8 MB privados (~20 MB de *working set* con GDI+ compartida) |
 | Otros | Ninguno: no instala servicios, controladores ni redistribuibles |
 
-## 2. Instalar el ejecutable (usuario final)
+## 2. Instalar con el instalador (recomendado)
 
 ### 2.1. Descargar
 
-Descarga estos dos archivos de la última *Release* de GitHub (o cópialos de la
-carpeta `dist/` si tienes el proyecto en local):
+Abre la página de versiones publicada:
+<https://github.com/juan5440/rendimiento-widget/releases/latest>
 
-- `Rendimiento.exe`
-- `SHA256SUMS.txt`
+Descarga el instalador y, si quieres verificar la descarga, el archivo de
+huellas:
+
+- `Rendimiento-Setup-1.0.0.exe` (instalador; ~732 KB)
+- `SHA256SUMS.txt` (huellas SHA-256 del instalador y del widget portátil)
+
+En la misma *Release* está también `Rendimiento.exe` por si prefieres la
+versión portátil (apartado 3).
 
 ### 2.2. Verificar la descarga (recomendado)
 
-Abre PowerShell en la carpeta donde hayas descargado los archivos y compara
-las huellas:
+Abre PowerShell en la carpeta donde hayas descargado los archivos:
 
 ```powershell
-(Get-FileHash .\Rendimiento.exe -Algorithm SHA256).Hash.ToLower()
 Get-Content .\SHA256SUMS.txt
+Get-FileHash .\Rendimiento-Setup-1.0.0.exe -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() }
 ```
 
-Deben coincidir exactamente. La huella del ejecutable incluido en este
-repositorio es:
+La huella del instalador debe coincidir con su línea en `SHA256SUMS.txt`. Las
+huellas de la versión 1.0.0 incluidas en `dist/SHA256SUMS.txt` son:
 
 ```text
-62cc91110e7ff2d08da4b7a248779b49dbe2113bf34c174fc1fdf0bb1f9842c5  Rendimiento.exe
+1980029f17e7eac442ea9919a51a1251e5b4cfc7cfe3bf3560b37eccbf24d165  Rendimiento.exe
+9298527aadcf5037c8a9b465fed2bbd7b57014e0b5229a68c51d201076381672  Rendimiento-Setup-1.0.0.exe
 ```
 
 Si no coincide, no ejecutes el archivo y vuelve a descargarlo de la fuente
-oficial.
+oficial. Puedes quitar la marca de Internet (bloqueo de zona) del archivo
+descargado con:
 
-### 2.3. Colocarlo en una carpeta
+```powershell
+Unblock-File .\Rendimiento-Setup-1.0.0.exe
+```
 
-No hace falta instalador. Crea una carpeta, por ejemplo
-`C:\Users\<usuario>\Apps\Rendimiento\` o `%LOCALAPPDATA%\Programs\Rendimiento\`,
-y copia allí `Rendimiento.exe`. Evita ejecutarlo directamente desde la carpeta
-de Descargas (Windows puede bloquear archivos descargados).
-
-Si quieres, crea un acceso directo en el escritorio o ancla `Rendimiento.exe`
-al menú Inicio. **No lo ancles a la barra de tareas**: el widget no aparece en
-ella a propósito. Si lo prefieres, ancla la carpeta o usa el acceso directo.
-
-> **Aviso de SmartScreen.** Como el ejecutable no está firmado con un
-> certificado de código (son de pago), Windows puede mostrar «Windows ha
+> **Aviso de SmartScreen.** Como ni el instalador ni el widget están firmados
+> con un certificado de código (son de pago), Windows puede mostrar «Windows ha
 > protegido su PC». Pulsa *Más información* → *Ejecutar de todas formas* una
-> sola vez. Si el archivo está verificado con el SHA-256 y procede de la
-> *Release* oficial, es seguro. Puedes quitar la marca de Internet (bloqueo de
-> zona) del archivo descargado con:
->
-> ```powershell
-> Unblock-File .\Rendimiento.exe
-> ```
+> sola vez, **después** de comprobar el SHA-256. Si el archivo procede de la
+> *Release* oficial y la huella coincide, es seguro.
 
-### 2.4. Primer arranque
+### 2.3. Ejecutar el instalador
 
-Doble clic en `Rendimiento.exe`. Aparece la tarjeta arriba a la derecha del
-escritorio y un icono en la bandeja del sistema (en Windows 11, dentro de la
-flecha `^`; puedes arrastrarlo a la barra de tareas para tenerlo siempre
-visible).
+Haz doble clic en `Rendimiento-Setup-1.0.0.exe`. Se abre una ventana con el
+icono de la aplicación y tres casillas (marcadas por defecto):
+
+| Casilla | Qué hace |
+| --- | --- |
+| **Iniciar con Windows (recomendado)** | Escribe el valor `RendimientoWidget` en `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` para que el widget arranque al iniciar sesión. |
+| **Crear un acceso directo en el escritorio** | Crea `Rendimiento.lnk` en tu escritorio (con el icono de la aplicación). |
+| **Abrir Rendimiento al terminar la instalación** | Inicia el widget al completar la instalación. |
+
+Pulsa **Instalar**. El instalador no pide permisos de administrador y hace,
+solo para tu usuario:
+
+1. Si el widget está en marcha, lo cierra (primero con `WM_CLOSE`; si no
+   responde, lo termina) para poder actualizar sus archivos.
+2. Crea `%LOCALAPPDATA%\Programs\Rendimiento\` y copia allí `Rendimiento.exe`
+   (el widget con su icono, manifiesto y versión) y una copia del propio
+   instalador como `RendimientoSetup.exe` (el desinstalador).
+3. Crea el acceso directo `Rendimiento.lnk` en el menú Inicio (y en el
+   escritorio si la casilla está marcada), apuntando a
+   `%LOCALAPPDATA%\Programs\Rendimiento\Rendimiento.exe`.
+4. Registra la aplicación en **Configuración → Aplicaciones → Aplicaciones
+   instaladas** (clave
+   `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\RendimientoWidget`).
+5. Activa o quita *Iniciar con Windows* según la casilla.
+6. Si la casilla *Abrir Rendimiento al terminar* está marcada, inicia el
+   widget. Si no, muestra un aviso de instalación completada y puedes cerrar
+   el instalador.
+
+La primera vez que se ejecuta, el instalador ya indica si Rendimiento está
+instalado; en ese caso el botón principal pasa a ser **Reinstalar** y se activa
+**Desinstalar**.
+
+### 2.4. Instalación desatendida y opciones de línea de comandos
+
+| Opción | Efecto |
+| --- | --- |
+| `--silent` (también `-s` o `/s`) | Instala sin interfaz ni mensajes. Usa las casillas por defecto (inicio con Windows, acceso directo en el escritorio y abrir al terminar). |
+| `--no-autostart` | No activa *Iniciar con Windows* (si estaba activo, lo quita). |
+| `--no-desktop` | No crea el acceso directo del escritorio (si existía, lo quita). |
+| `--no-run` | No abre el widget al terminar. |
+| `--uninstall` | Desinstala. Muestra una confirmación con tres opciones: *Sí* (conservar configuración), *No* (borrar también la configuración) o *Cancelar*. |
+| `--purge-config` | Con `--uninstall`, borra también `%APPDATA%\RendimientoWidget`. |
+| `--uninstall --silent` | Desinstalación desatendida; conserva la configuración salvo que se añada `--purge-config`. |
+
+Ejemplos:
+
+```powershell
+# Instalar sin interfaz, sin inicio automático y sin abrir el widget
+.\Rendimiento-Setup-1.0.0.exe --silent --no-autostart --no-desktop --no-run
+
+# Desinstalar sin interfaz conservando la configuración
+& "$env:LOCALAPPDATA\Programs\Rendimiento\RendimientoSetup.exe" --uninstall --silent
+
+# Desinstalar sin interfaz y borrando también la configuración
+& "$env:LOCALAPPDATA\Programs\Rendimiento\RendimientoSetup.exe" --uninstall --silent --purge-config
+```
+
+El proceso devuelve código `0` si todo fue bien y `1` si hubo algún error. La
+desinstalación se hace en dos fases: el desinstalador se copia a
+`%TEMP%\RendimientoUninstall-<pid>.exe`, se relanza desde ahí para poder borrar
+también `RendimientoSetup.exe` de la carpeta de instalación y, al terminar,
+programa una tarea oculta de `cmd.exe` que borra esa copia temporal.
+
+### 2.5. Primer arranque
+
+Al abrir el widget aparece la tarjeta arriba a la derecha del escritorio y un
+icono propio en la bandeja del sistema (en Windows 11, dentro de la flecha `^`;
+puedes arrastrarlo a la barra de tareas para tenerlo siempre visible).
 
 Configuración inicial:
 
 - **Movimiento**: arrastra el widget con el botón izquierdo.
 - **Opacidad**: rueda del ratón (±5 %), Mayús + rueda (±1 %) o menú
   contextual (clic derecho) → *Ajuste fino y valores*.
-- **Inicio automático**: clic derecho → *Iniciar con Windows*. Se guarda en
+- **Inicio automático**: clic derecho → *Iniciar con Windows*, o vuelve a
+  ejecutar el instalador. Se guarda en
   `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, valor
   `RendimientoWidget`.
 - **Posición y opacidad**: se guardan en
   `%APPDATA%\RendimientoWidget\config.ini` al salir (o al cambiarlas).
 
-Si mueves el ejecutable de carpeta después de activar *Iniciar con Windows*,
-vuelve a activar la opción para que la ruta registrada apunte al nuevo lugar.
+### 2.6. Actualizar
 
-### 2.5. Actualizar
+1. Descarga el instalador de la versión nueva y verifica su SHA-256.
+2. Ejecútalo. Si el widget está en marcha, el instalador lo cierra solo,
+   reemplaza `Rendimiento.exe` y `RendimientoSetup.exe`, conserva tus accesos
+   directos, el inicio con Windows y la configuración, y vuelve a abrir el
+   widget.
+3. La configuración es compatible entre versiones 1.x. Si una versión futura
+   cambiara el formato, se indicaría en las notas de la *Release*.
 
-1. Sal del widget (clic derecho → *Salir*).
-2. Sustituye `Rendimiento.exe` por la versión nueva (verifica su SHA-256).
-3. Ábrelo de nuevo; la posición, opacidad y «siempre encima» se conservan.
+No hace falta desinstalar antes de actualizar.
 
-La configuración es compatible entre versiones 1.x. Si una versión futura
-cambiara el formato, se indicaría en las notas de la *Release*.
+### 2.7. Desinstalar
 
-### 2.6. Desinstalar
+Desde **Configuración → Aplicaciones → Aplicaciones instaladas → Rendimiento →
+Desinstalar**, desde el botón **Desinstalar** del instalador, o con
+`RendimientoSetup.exe --uninstall`. Se pide confirmación:
 
-1. Clic derecho en el widget o en el icono de la bandeja → *Salir*.
-2. Si activaste *Iniciar con Windows*, desactívalo desde el menú (o borra el
-   valor `RendimientoWidget` de
-   `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`).
-3. Borra `Rendimiento.exe` y el acceso directo si lo creaste.
-4. Opcional: borra `%APPDATA%\RendimientoWidget\` para eliminar la
-   configuración.
+- **Sí**: desinstala y conserva la configuración (posición, opacidad y
+  «siempre encima»).
+- **No**: desinstala y borra también `%APPDATA%\RendimientoWidget\`.
+- **Cancelar**: no hace nada.
 
-No quedan servicios, tareas programadas ni entradas en *Aplicaciones
-instaladas*.
+La desinstalación cierra el widget, borra los accesos directos del menú Inicio
+y del escritorio, elimina `Rendimiento.exe` y `RendimientoSetup.exe`, quita el
+valor `RendimientoWidget` de la clave `Run` y borra la clave
+`RendimientoWidget` de *Aplicaciones instaladas*. Si la carpeta
+`%LOCALAPPDATA%\Programs\Rendimiento` queda vacía, también se elimina. Solo se
+toca la configuración si eliges borrarla.
 
-## 3. Compilar desde el código fuente
+## 3. Ejecutar sin instalar (portátil)
 
-### 3.1. Requisitos
+1. Descarga `Rendimiento.exe` y `SHA256SUMS.txt` de la última *Release* (o
+   cópialos de `dist/` si tienes el proyecto en local).
+2. Verifica la huella:
+
+   ```powershell
+   (Get-FileHash .\Rendimiento.exe -Algorithm SHA256).Hash.ToLower()
+   Get-Content .\SHA256SUMS.txt
+   ```
+
+   La huella del widget en la versión 1.0.0 es
+   `1980029f17e7eac442ea9919a51a1251e5b4cfc7cfe3bf3560b37eccbf24d165`.
+3. Colócalo en una carpeta estable (por ejemplo `%LOCALAPPDATA%\Programs\Rendimiento\`)
+   y ábrelo con doble clic. No lo dejes en Descargas si vas a activar *Iniciar
+   con Windows*.
+
+La versión portátil no crea accesos directos ni aparece en *Aplicaciones
+instaladas*. Lo único que escribe es `config.ini` y, si activas *Iniciar con
+Windows* desde el menú, el valor `RendimientoWidget` de la clave `Run`. Para
+"desinstalarla": desactiva *Iniciar con Windows* en el menú, sal del widget,
+borra el ejecutable y, si quieres, `%APPDATA%\RendimientoWidget\`.
+
+> **Aviso de SmartScreen.** Igual que con el instalador: el ejecutable portátil
+> no está firmado con un certificado de código. Verifica el SHA-256, usa
+> `Unblock-File .\Rendimiento.exe` si hace falta y pulsa *Más información* →
+> *Ejecutar de todas formas*.
+
+## 4. Compilar desde el código fuente
+
+### 4.1. Requisitos
 
 - Windows 10/11 x64.
 - Rust estable con Cargo. La forma más sencilla es instalar
@@ -128,107 +221,205 @@ instaladas*.
   rustup run stable-x86_64-pc-windows-gnu cargo --version
   ```
 
-- **No hay dependencias externas**: `Cargo.toml` no declara ningún crate, así
-  que no hace falta descargar nada de crates.io durante la compilación.
+- **No hay dependencias externas de Rust**: ni el widget ni el instalador
+  declaran crates en `Cargo.toml`; no hay que descargar nada de crates.io.
+- PowerShell 5.1 o superior para los scripts de `scripts/`.
+- Para incrustar icono, manifiesto y versión, `scripts/build.ps1` descarga
+  **rcedit v2.0.0** (un único ejecutable independiente) en `tools/` y
+  comprueba su SHA-256:
+  `3e7801db1a5edbec91b49a24a094aad776cb4515488ea5a4ca2289c400eade2a`.
 - Este proyecto se compiló y probó con **Rust 1.96.0**
   (`x86_64-pc-windows-gnu`). Versiones estables recientes de Rust también
   deberían funcionar (el código usa `offset_of!`, disponible desde Rust 1.77).
 
-### 3.2. Compilar y probar
+### 4.2. Compilación completa con `scripts\build.ps1` (recomendada)
 
 Desde la carpeta `rendimiento-widget/`:
 
 ```powershell
-# Pruebas de las estructuras Win32/GDI+ copiadas a mano (layout de 64 bits)
-cargo test
-
-# Compilación optimizada (LTO, size, sin símbolos)
-cargo build --release
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
 
-El ejecutable queda en `target\release\Rendimiento.exe`. Para actualizar la
-copia que se distribuye:
+El script:
+
+1. Comprueba que la versión de `Cargo.toml` y la de `installer\Cargo.toml`
+   coinciden (`1.0.0`) y cierra cualquier `Rendimiento.exe` que se ejecute
+   desde este repositorio (si no, el enlazador no puede reemplazarlo).
+2. Compila el widget con `cargo build --release`.
+3. Aplica rcedit a `target\release\Rendimiento.exe`: icono
+   `assets\rendimiento.ico`, manifiesto `assets\app.manifest` (DPI
+   *PerMonitorV2*, Common Controls v6, `asInvoker`) y versión `1.0.0.0` con
+   sus textos.
+4. Copia el widget ya decorado a `installer\payload\Rendimiento.exe` (carga
+   útil que el instalador incrusta con `include_bytes!`) y compila el
+   instalador en `installer\`.
+5. Aplica rcedit al instalador (mismo icono y manifiesto, versión y textos
+   propios).
+6. Copia los resultados a `dist\`:
+   - `dist\Rendimiento.exe`
+   - `dist\Rendimiento-Setup-1.0.0.exe`
+   - `dist\SHA256SUMS.txt` (huellas SHA-256 de los dos archivos)
+
+Por defecto usa el toolchain portátil
+`%LOCALAPPDATA%\RustToolchain\toolchain` y `CARGO_HOME` en
+`%LOCALAPPDATA%\RustToolchain\cargo-home` (antepone al `PATH` la carpeta
+`self-contained` del enlazador GNU). Si tienes Rust instalado con rustup, pasa
+tus rutas:
 
 ```powershell
-Copy-Item .\target\release\Rendimiento.exe .\dist\Rendimiento.exe -Force
-(Get-FileHash .\dist\Rendimiento.exe -Algorithm SHA256).Hash.ToLower() |
-  ForEach-Object { "$_  Rendimiento.exe" } |
-  Set-Content .\dist\SHA256SUMS.txt -Encoding ascii
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1 `
+  -Toolchain "$env:USERPROFILE\.rustup\toolchains\stable-x86_64-pc-windows-gnu" `
+  -CargoHome "$env:USERPROFILE\.cargo"
+```
+
+Para regenerar solo el icono (por ejemplo si cambias el diseño de
+`scripts\make-icon.ps1`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\make-icon.ps1
+# crea assets\rendimiento.ico (fotogramas PNG de 16, 24, 32, 48, 64, 128 y 256 px)
+# y docs\icon.png (vista previa de 256 px)
+```
+
+### 4.3. Pruebas y compilación manual
+
+```powershell
+# Pruebas de las estructuras Win32 copiadas a mano (layout de 64 bits)
+cargo test                              # widget: 2 pruebas
+cargo test --manifest-path installer\Cargo.toml   # instalador: 1 prueba
+
+# Compilación optimizada del widget (sin icono ni manifiesto incrustados)
+cargo build --release
+# -> target\release\Rendimiento.exe
+
+# Compilación optimizada del instalador (necesita antes installer\payload\Rendimiento.exe)
+cargo build --release --manifest-path installer\Cargo.toml
+# -> installer\target\release\RendimientoSetup.exe
+```
+
+`scripts\build.ps1` es la forma recomendada porque, además de compilar,
+incrusta el icono, el manifiesto y la versión. Si compilas a mano y quieres
+hacerlo tú mismo:
+
+```powershell
+$rcedit = ".\tools\rcedit-x64.exe"   # rcedit v2.0.0 ya verificado por build.ps1
+& $rcedit .\target\release\Rendimiento.exe `
+  --set-icon .\assets\rendimiento.ico `
+  --application-manifest .\assets\app.manifest `
+  --set-file-version 1.0.0.0 --set-product-version 1.0.0.0 `
+  --set-version-string "ProductName" "Rendimiento" `
+  --set-version-string "FileDescription" "Widget de rendimiento para Windows 11" `
+  --set-version-string "CompanyName" "Juan Gabriel Soto" `
+  --set-version-string "LegalCopyright" "Copyright (c) 2026 Juan Gabriel Soto" `
+  --set-version-string "OriginalFilename" "Rendimiento.exe"
 ```
 
 > Si `Rendimiento.exe` está en ejecución, el enlazador no puede sobrescribirlo
 > («Acceso denegado»). Cierra el widget antes de compilar.
 
-### 3.3. Con el toolchain GNU (sin Visual Studio)
+### 4.4. Estructura de la compilación
 
-```powershell
-$env:PATH += ";$env:USERPROFILE\.rustup\toolchains\stable-x86_64-pc-windows-gnu\bin;$env:USERPROFILE\.rustup\toolchains\stable-x86_64-pc-windows-gnu\lib\rustlib\x86_64-pc-windows-gnu\bin\self-contained"
-cargo build --release
-```
+El repositorio contiene dos crates independientes:
 
-En la máquina donde se desarrolló se usó un toolchain **portátil** de Rust
-1.96.0 descargado del mirror de Aliyun (sin instalador global). La idea es la
-misma: antepone `toolchain\bin` y la carpeta `self-contained` del enlazador al
-`PATH`, define `CARGO_HOME` y ejecuta `cargo.exe build --release`. El
-resultado es idéntico.
-
-No hace falta ningún SDK ni librería de importación adicional: `gdiplus.dll`,
-`pdh.dll` y `shell32.dll` se cargan dinámicamente con `LoadLibraryW` +
-`GetProcAddress`; del sistema solo se enlazan `kernel32`, `user32`, `gdi32`,
-`advapi32` e `iphlpapi`.
-
-### 3.4. Estructura de la compilación
+- el crate raíz (`Cargo.toml`) compila el widget `Rendimiento.exe`;
+- `installer/` tiene su propio `[workspace]` y `Cargo.toml`, y compila
+  `RendimientoSetup.exe`. El widget va incrustado como bytes en
+  `installer/payload/Rendimiento.exe` (generado por `scripts/build.ps1` y no
+  versionado).
 
 | Archivo | Función |
 | --- | --- |
-| `src/main.rs` | Ventana por capas, bucle de mensajes, animación, menú, bandeja, atajos y gancho de ratón. |
+| `src/main.rs` | Ventana por capas, bucle de mensajes, animación, menú, bandeja, carga del icono, atajos y gancho de ratón. |
 | `src/metrics.rs` | CPU (`GetSystemTimes`), RAM (`GlobalMemoryStatusEx`), GPU (PDH), red (`GetIfTable2`) y batería (`GetSystemPowerStatus`). |
 | `src/render.rs` | Dibujo con GDI+ sobre un DIB premultiplicado, caché de la capa estática y animación. |
 | `src/gdiplus.rs` | Declaraciones y carga dinámica de GDI+. |
 | `src/ffi.rs` | Estructuras y funciones de Win32, PDH, IP Helper, Registro y bandeja. |
 | `src/config.rs` | Lectura/escritura de `config.ini`. |
 | `src/autostart.rs` | Clave `Run` del usuario para el inicio con Windows. |
+| `installer/src/main.rs` | Instalador/desinstalador: interfaz Win32, copia de archivos, accesos directos COM (`IShellLinkW`), Registro, cierre del widget en marcha, desinstalación diferida y modo silencioso. |
+| `installer/src/ffi.rs` | Declaraciones mínimas de Win32, COM, GDI y Registro para el instalador. |
+| `assets/rendimiento.ico` | Icono multi-resolución (16, 24, 32, 48, 64, 128 y 256 px, fotogramas PNG). |
+| `assets/app.manifest` | Manifiesto común: DPI *PerMonitorV2*, Common Controls v6, `asInvoker`, compatibilidad Windows 10/11. |
+| `scripts/make-icon.ps1` | Dibuja el icono con `System.Drawing` y genera el `.ico` y `docs/icon.png`. |
+| `scripts/build.ps1` | Compila todo, aplica rcedit y actualiza `dist\` y `dist\SHA256SUMS.txt`. |
+| `docs/icons/` | Iconos SVG de tecnologías, herramientas e indicadores del README (ver `docs/icons/LEEME.md`). |
 
-El proyecto pasa `cargo test` con dos pruebas que verifican el tamaño y los
-desplazamientos de las estructuras de Windows copiadas a mano
-(`MIB_IF_ROW2`, `NOTIFYICONDATAW`, `MSLLHOOKSTRUCT`, `PDH_*`, etc.).
+### 4.5. Verificación de la compilación
 
-### 3.5. Verificación de la compilación
+- `cargo test` debe terminar con `2 passed` y
+  `cargo test --manifest-path installer\Cargo.toml` con `1 passed`.
+- Ejecuta `dist\Rendimiento.exe` y comprueba que aparece el widget con su icono
+  en la bandeja, que CPU/RAM/GPU/red/batería se actualizan, y que el menú
+  contextual, la bandeja y el modo «clic a través» funcionan.
+- Ejecuta `dist\Rendimiento-Setup-1.0.0.exe`, instala, comprueba los accesos
+  directos, la entrada en *Aplicaciones instaladas* y el icono; después
+  desinstala y comprueba que no quedan archivos ni claves.
+- El tamaño típico es ~385 KB para el widget (394 240 bytes) y ~732 KB para el
+  instalador (749 056 bytes).
+- Las huellas de una recompilación propia pueden no ser idénticas a las de
+  `dist/SHA256SUMS.txt` (dependen de la versión exacta de Rust y del enlazador).
+  Lo que importa es que el archivo publicado coincida con su huella y que la
+  compilación propia salga del mismo código fuente.
 
-- `cargo test` debe terminar con `2 passed`.
-- Ejecuta `target\release\Rendimiento.exe` y comprueba que aparece el widget,
-  que la CPU/RAM/GPU/red/batería se actualizan, y que el menú contextual y la
-  bandeja funcionan.
-- El tamaño típico del ejecutable release es de ~349 KB.
+## 5. Rutas y cambios en el sistema
 
-## 4. Rutas y cambios en el sistema
+| Elemento | Instalador (por usuario) | Portátil |
+| --- | --- | --- |
+| Programa | `%LOCALAPPDATA%\Programs\Rendimiento\Rendimiento.exe` | Donde lo coloques |
+| Desinstalador | `%LOCALAPPDATA%\Programs\Rendimiento\RendimientoSetup.exe` | No hay |
+| Acceso directo del menú Inicio | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Rendimiento.lnk` | No se crea |
+| Acceso directo del escritorio (opcional) | `<Escritorio del usuario>\Rendimiento.lnk` | No se crea |
+| Configuración | `%APPDATA%\RendimientoWidget\config.ini` | Igual |
+| Inicio automático (opcional) | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` → valor `RendimientoWidget` | Igual |
+| *Aplicaciones instaladas* | `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\RendimientoWidget` | Ninguna |
+| Carpeta temporal al desinstalar | `%TEMP%\RendimientoUninstall-<pid>.exe` (se borra sola) | Ninguna |
+| Servicios / drivers / tareas programadas | Ninguno | Ninguno |
+| Otros | Nada más | Nada más |
 
-| Elemento | Ruta / clave |
-| --- | --- |
-| Ejecutable | Donde lo coloques (portátil; no se instala nada) |
-| Configuración | `%APPDATA%\RendimientoWidget\config.ini` |
-| Inicio automático (opcional) | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` → valor `RendimientoWidget` |
-| Registro de aplicación | Ninguno más |
-| Servicios / drivers / tareas | Ninguno |
+Valores de la clave de desinstalación: `DisplayName` (`Rendimiento`),
+`DisplayVersion` (`1.0.0`), `Publisher` (`Juan Gabriel Soto`), `DisplayIcon`
+(ruta del widget, índice 0), `InstallLocation`, `UninstallString`
+(`"...\RendimientoSetup.exe" --uninstall`), `QuietUninstallString`
+(`"...\RendimientoSetup.exe" --uninstall --silent`), `HelpLink`,
+`URLInfoAbout`, `NoModify` = 1, `NoRepair` = 1 y `EstimatedSize` (KB).
 
-## 5. Problemas de instalación
+## 6. Problemas de instalación y desinstalación
+
+**SmartScreen bloquea el instalador o el widget.**
+Comprueba el SHA-256 y usa `Unblock-File` (ver arriba). Como alternativa,
+compila el proyecto tú mismo. La firma Authenticode de código es opcional y se
+explica en [PUBLICAR.md](PUBLICAR.md).
 
 **«No se puede abrir el archivo porque está en uso» al compilar.**
 Cierra el widget (clic derecho → *Salir*) o termínalo desde el Administrador de
-tareas y vuelve a ejecutar `cargo build --release`.
+tareas y vuelve a ejecutar `scripts\build.ps1` o `cargo build --release`. El
+script de compilación ya cierra las instancias que se ejecuten desde el
+repositorio.
+
+**El instalador no puede reemplazar el widget.**
+Ocurre si un `Rendimiento.exe` de otra carpeta (por ejemplo el portátil)
+bloquea el archivo o si el antivirus lo está analizando. El instalador espera
+hasta ~3,75 s reintentando la escritura; si aun así falla, cierra el widget
+manualmente y vuelve a pulsar **Reinstalar**.
+
+**He desinstalado y queda `%APPDATA%\RendimientoWidget\config.ini`.**
+Es lo esperado si elegiste conservar la configuración (o usaste
+`--uninstall --silent` sin `--purge-config`). Bórrala a mano si ya no la
+quieres.
+
+**Queda un archivo `RendimientoUninstall-<pid>.exe` en `%TEMP%`.**
+Es la copia temporal del desinstalador. Se borra sola al terminar (unos
+segundos después, mediante una tarea oculta de `cmd.exe`). Si el equipo se
+reinició a mitad de la desinstalación, puedes borrarla a mano.
 
 **El enlazador GNU falla buscando `gdiplus` o `pdh`.**
 No debe ocurrir: esas DLL se cargan en tiempo de ejecución y el proyecto no
 las enlaza. Si un toolchain antiguo intenta enlazarlas, actualiza Rust o usa
 el toolchain MSVC.
 
-**SmartScreen sigue bloqueando el archivo.**
-Comprueba el SHA-256 y usa `Unblock-File` (ver arriba). Como alternativa,
-compila el proyecto tú mismo. La firma Authenticode de código es opcional y se
-explica en [PUBLICAR.md](PUBLICAR.md).
-
 **Rustup no está en el `PATH`.**
 Abre una terminal nueva después de instalarlo o ejecuta
 `$env:Path += ";$env:USERPROFILE\.cargo\bin"`. En este equipo de desarrollo no
 se instaló Rust globalmente: se usó un toolchain portátil en
-`%LOCALAPPDATA%\RustToolchain\toolchain`.
+`%LOCALAPPDATA%\RustToolchain\toolchain`, que es el que `scripts\build.ps1`
+busca por defecto.

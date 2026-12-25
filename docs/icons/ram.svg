@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Memoria RAM">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <rect x="7" y="18" width="50" height="22" rx="4" fill="#fff"/>
+  <g fill="#6d28d9">
+    <rect x="12" y="23" width="8" height="12" rx="1.8"/>
+    <rect x="23.5" y="23" width="8" height="12" rx="1.8"/>
+    <rect x="35" y="23" width="8" height="12" rx="1.8"/>
+    <rect x="44.5" y="23" width="7.5" height="12" rx="1.8"/>
+  </g>
+  <g fill="#fff">
+    <rect x="11" y="40" width="4.5" height="7.5" rx="1.5"/>
+    <rect x="19.5" y="40" width="4.5" height="7.5" rx="1.5"/>
+    <rect x="28" y="40" width="4.5" height="7.5" rx="1.5"/>
+    <rect x="36.5" y="40" width="4.5" height="7.5" rx="1.5"/>
+    <rect x="45" y="40" width="4.5" height="7.5" rx="1.5"/>
+  </g>
+</svg>

@@ -25,12 +25,19 @@ Repasa que el repositorio esté limpio y completo:
 - [x] `LICENSE` en la raíz (MIT).
 - [x] `Cargo.toml` con `license = "MIT"`, `authors`, `description` y
       `readme`; descomenta `repository` con la URL de tu repositorio.
-- [x] Cabecera `// SPDX-License-Identifier: MIT` en cada archivo de `src/`.
-- [x] `README.md` con descripción, captura, enlace a las guías y licencia.
-- [x] `docs/USUARIO.md`, `docs/INSTALACION.md`, `docs/PUBLICAR.md`.
+- [x] Cabecera `// SPDX-License-Identifier: MIT` en cada archivo de `src/` y de
+      `installer/src/`.
+- [x] `README.md` con descripción, descarga, captura, iconos, enlace a las
+      guías y licencia.
+- [x] `docs/USUARIO.md`, `docs/INSTALACION.md`, `docs/PUBLICAR.md` y
+      `docs/icons/LEEME.md`.
 - [x] `SECURITY.md` con la política de reporte de vulnerabilidades.
-- [x] `dist/Rendimiento.exe` y `dist/SHA256SUMS.txt`.
-- [x] `.gitignore` excluye `/target` y archivos temporales.
+- [x] `assets/rendimiento.ico`, `assets/app.manifest`, `scripts/make-icon.ps1`,
+      `scripts/build.ps1` e `installer/` (crate del instalador).
+- [x] `dist/Rendimiento.exe`, `dist/Rendimiento-Setup-1.0.0.exe` y
+      `dist/SHA256SUMS.txt`.
+- [x] `.gitignore` excluye `/target`, `/installer/target`,
+      `/installer/payload`, `/tools` (rcedit descargado) y archivos temporales.
 - [x] Ningún archivo con datos personales o secretos: ni claves privadas,
       ni tokens, ni contraseñas, ni `config.ini` de tu equipo.
 
@@ -115,11 +122,19 @@ Pasos para cambiar de licencia en este repositorio:
   sus API (GDI+, PDH, IP Helper…). Eso es uso normal del sistema operativo,
   no incorpora código de terceros al proyecto.
 - **Herramientas de compilación**: Rust y su biblioteca estándar se usan para
-  compilar; no obligan a cambiar tu licencia. Si algún día añades un crate,
-  revisa su licencia y añade un `NOTICE`/créditos si lo exige (MIT/BSD suelen
-  pedir conservar el aviso de copyright; Apache-2.0, su `NOTICE`).
+  compilar; no obligan a cambiar tu licencia. Para incrustar icono, manifiesto
+  y versión, `scripts/build.ps1` descarga **rcedit v2.0.0** (MIT) en `tools/`,
+  que no se versiona ni forma parte de los ejecutables. Si algún día añades un
+  crate, revisa su licencia y añade un `NOTICE`/créditos si lo exige
+  (MIT/BSD suelen pedir conservar el aviso de copyright; Apache-2.0, su
+  `NOTICE`).
 - **Documentación e imágenes**: `docs/preview.png` es una captura propia del
-  widget; no contiene marcas ni contenido de terceros.
+  widget; `docs/icon.png` y `assets/rendimiento.ico` son diseño propio.
+  `docs/icons/` incluye iconos de **Simple Icons** (CC0 1.0) y **Devicon**
+  (MIT) sin modificar salvo el color de relleno, además de SVG propios; se usan
+  solo para identificar tecnologías y herramientas. El detalle y las licencias
+  están en `docs/icons/LEEME.md`, y en el README se aclara que las marcas
+  pertenecen a sus titulares.
 
 ## 3. Crear el repositorio y subirlo a GitHub
 
@@ -192,32 +207,61 @@ recomienda usar Git o *Releases*.
 
 ## 4. Publicar una versión (Release) verificable
 
-Una *Release* es lo que descargan los usuarios; además del `.exe` conviene
-publicar su huella SHA-256 y las notas de la versión.
+Una *Release* es lo que descargan los usuarios y debe incluir el **instalador**,
+el widget portátil, sus huellas SHA-256 y las notas de la versión. La página de
+descarga del README apunta a:
+
+- `https://github.com/juan5440/rendimiento-widget/releases/latest/download/Rendimiento-Setup-1.0.0.exe`
+- `https://github.com/juan5440/rendimiento-widget/releases/latest/download/Rendimiento.exe`
+
+Para que esos enlaces funcionen, los nombres de los adjuntos deben ser
+exactamente `Rendimiento-Setup-<versión>.exe` y `Rendimiento.exe`, y la
+*Release* debe estar marcada como la última (*latest*).
 
 ```powershell
-# Asegúrate de que la huella corresponde al ejecutable que vas a publicar
-(Get-FileHash .\dist\Rendimiento.exe -Algorithm SHA256).Hash.ToLower() |
-  ForEach-Object { "$_  Rendimiento.exe" } |
-  Set-Content .\dist\SHA256SUMS.txt -Encoding ascii
+# 1) Compilar, incrustar icono/manifiesto/versión y regenerar dist\ y huellas
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 Get-Content .\dist\SHA256SUMS.txt
 
-# Etiqueta (con -s si firmas etiquetas, ver sección 5.4)
+# 2) Confirmar que no hay cambios pendientes y versionar (idealmente con -s)
+git status
+git add -A
+git commit -m "Rendimiento 1.0.0"
+git push origin main
 git tag -a v1.0.0 -m "Rendimiento 1.0.0"
 git push origin v1.0.0
 ```
 
-En GitHub: **Releases → Draft a new release**:
+Si la etiqueta ya existía y se rehace la versión:
 
-- *Choose a tag*: `v1.0.0` (o créala).
+```powershell
+git tag -d v1.0.0
+git push origin :refs/tags/v1.0.0
+git tag -a v1.0.0 -m "Rendimiento 1.0.0"
+git push origin v1.0.0
+```
+
+Después, crea la *Release* en GitHub (**Releases → Draft a new release**):
+
+- *Choose a tag*: `v1.0.0`.
 - *Release title*: `Rendimiento 1.0.0`.
-- Descripción: novedades, requisitos (Windows 10/11 x64), instrucciones de
-  verificación y, si las tienes, tus claves públicas/huellas.
-- Adjunta como binarios: `Rendimiento.exe` y `SHA256SUMS.txt`.
+- Descripción: novedades, requisitos (Windows 10/11 x64), pasos de instalación,
+  huellas SHA-256, enlaces a `docs/INSTALACION.md` y `SECURITY.md`, y, si las
+  tienes, tus claves públicas/huellas.
+- Adjunta como binarios: `Rendimiento-Setup-1.0.0.exe`, `Rendimiento.exe` y
+  `SHA256SUMS.txt`.
 - Marca *Set as the latest release* y publica.
 
-Los archivos de `dist/` del repositorio sirven de copia; los usuarios deberían
-descargar preferentemente los de la *Release*.
+También se puede hacer por línea de comandos con GitHub CLI
+(`gh release create v1.0.0 dist\Rendimiento-Setup-1.0.0.exe dist\Rendimiento.exe dist\SHA256SUMS.txt --title "Rendimiento 1.0.0" --notes-file notas.md --latest`)
+o con la API REST (`POST /repos/<usuario>/<repo>/releases` y subida de cada
+adjunto a `uploads.github.com`). En cualquier caso, al terminar comprueba que
+los enlaces públicos de descarga y la insignia de versión del README cargan
+sin iniciar sesión.
+
+Los archivos de `dist/` del repositorio sirven de copia y de referencia para
+las huellas; los usuarios deberían descargar preferentemente los de la
+*Release*.
 
 ## 5. Credenciales y pruebas que dan confianza
 
@@ -352,20 +396,23 @@ gpg --fingerprint TU-ID-DE-CLAVE
 
 No inventes ni copies huellas de ejemplo: publica la que genere tu máquina.
 
-### 5.5. Huellas SHA-256 del ejecutable
+### 5.5. Huellas SHA-256 de los ejecutables
 
 `dist/SHA256SUMS.txt` permite a cualquier usuario comprobar que descargó el
-mismo binario que publicaste:
+mismo binario que publicaste. Incluye una línea por archivo:
 
 ```powershell
-(Get-FileHash .\Rendimiento.exe -Algorithm SHA256).Hash.ToLower()
 Get-Content .\SHA256SUMS.txt
+Get-ChildItem .\Rendimiento.exe, .\Rendimiento-Setup-1.0.0.exe |
+  ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" }
 ```
 
-- Regenera el archivo cada vez que recompiles (`ver docs/INSTALACION.md,
-  sección 3.2`).
-- Adjúntalo siempre en las *Releases* junto a `Rendimiento.exe` y pega su
-  contenido en las notas de la versión.
+- Regenera el archivo cada vez que recompiles: lo hace
+  `scripts\build.ps1` (y se documenta en `docs/INSTALACION.md`, sección 4.2).
+- Adjúntalo siempre en las *Releases* junto al instalador y al widget, y pega
+  su contenido en las notas de la versión.
+- Comprueba también que el `Rendimiento.exe` que queda instalado en
+  `%LOCALAPPDATA%\Programs\Rendimiento\` tiene la misma huella que el adjunto.
 - Si usas GitHub Actions para compilar, puedes añadir además *artifact
   attestations* (`actions/attest-build-provenance`) y verificar con
   `gh attestation verify Rendimiento.exe -R juan5440/rendimiento-widget`;
@@ -394,9 +441,11 @@ GlobalSign, o servicios como Azure Trusted Signing). Opciones:
   Actions que ejecute `cargo test` y `cargo build --release` en cada push.
 - **Declaración de privacidad** en el README y en `docs/USUARIO.md`: la app
   no usa la red ni envía telemetría.
-- **Sin binarios opacos**: el `.exe` publicado se puede reproducir desde el
-  código; la única copia binaria del repositorio es `dist/Rendimiento.exe` y
-  su hash está publicado.
+- **Sin binarios opacos**: los dos `.exe` publicados se pueden reproducir desde
+  el código con `scripts\build.ps1`; las únicas copias binarias versionadas son
+  `dist/Rendimiento.exe` y `dist/Rendimiento-Setup-1.0.0.exe` (el widget
+  incrustado en el instalador es el mismo `Rendimiento.exe`), y sus huellas
+  están publicadas en `dist/SHA256SUMS.txt`.
 
 ## 6. Checklist final
 
@@ -409,8 +458,10 @@ GlobalSign, o servicios como Azure Trusted Signing). Opciones:
 - [ ] Clave SSH (autenticación) y clave de firma (commits/etiquetas)
       registradas en GitHub; **privadas** fuera del repositorio.
 - [ ] Huella de la clave pública publicada en las notas de versión/README.
-- [ ] `dist/SHA256SUMS.txt` regenerado y adjunto en la *Release*.
-- [ ] Etiqueta `v1.0.0` (idealmente firmada) y *Release* con binarios.
+- [ ] `dist/SHA256SUMS.txt` regenerado (incluye widget e instalador) y adjunto
+      en la *Release* junto a ambos ejecutables.
+- [ ] Etiqueta `v1.0.0` (idealmente firmada) y *Release* publicada como
+      *latest*; enlaces de descarga del README comprobados.
 - [ ] Ramas protegidas y alertas de seguridad activadas.
 
 ## 7. Enlaces útiles

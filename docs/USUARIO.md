@@ -43,17 +43,24 @@ Requisitos: Windows 10 u 11 de 64 bits (probado en Windows 11 25H2, pantalla al
 
 ## Primeros pasos
 
-1. Descarga `Rendimiento.exe` (de la carpeta `dist/` del proyecto o de la
-   página de *Releases* de GitHub).
-2. Ábrelo con doble clic. En unos segundos aparece la tarjeta en la esquina
-   superior derecha del escritorio.
+1. Descarga `Rendimiento-Setup-1.0.0.exe` de la página de *Releases* de GitHub
+   (o `Rendimiento.exe` si prefieres no instalar nada) y, si quieres, verifica
+   su SHA-256 con `SHA256SUMS.txt` (ver [INSTALACION.md](INSTALACION.md)).
+2. Si usas el **instalador**, ábrelo con doble clic: no pide administrador;
+   elige las casillas (*Iniciar con Windows*, acceso directo en el escritorio,
+   abrir al terminar) y pulsa **Instalar**. Crea accesos directos con el icono
+   de la aplicación, la registra en *Aplicaciones instaladas* y abre el widget.
+   Si usas la **versión portátil**, abre `Rendimiento.exe` con doble clic.
 3. Si Windows SmartScreen muestra un aviso («Windows ha protegido tu PC»), es
-   porque el ejecutable no está firmado con un certificado de pago: pulsa
-   *Más información* → *Ejecutar de todas formas* (consulta cómo verificar el
-   archivo en [INSTALACION.md](INSTALACION.md)).
-4. La configuración (posición, opacidad, «siempre encima») se guarda en
+   porque ni el instalador ni el ejecutable están firmados con un certificado
+   de pago: pulsa *Más información* → *Ejecutar de todas formas* solo tras
+   verificar el SHA-256.
+4. En unos segundos aparece la tarjeta en la esquina superior derecha del
+   escritorio y el icono de la aplicación en la bandeja del sistema.
+5. La configuración (posición, opacidad, «siempre encima») se guarda en
    `%APPDATA%\RendimientoWidget\config.ini` y se restaura en el siguiente
-   arranque.
+   arranque. Si usaste el instalador, el programa queda en
+   `%LOCALAPPDATA%\Programs\Rendimiento\Rendimiento.exe`.
 
 ## Leer el widget
 
@@ -154,8 +161,11 @@ vías (si tienes las notificaciones de Windows activadas).
 
 ## Bandeja del sistema e inicio con Windows
 
-- El icono de la bandeja es el icono de aplicación estándar de Windows. Su
-  menú contextual es el mismo del widget.
+- El icono de la bandeja es el **icono propio de Rendimiento** (tarjeta oscura
+  con anillo degradado y aguja). Su menú contextual es el mismo del widget.
+- El instalador crea un acceso directo en el menú Inicio (y opcionalmente en
+  el escritorio) con ese mismo icono. Ábrelo para lanzar el widget o volver a
+  recuperarlo si está en modo «clic a través».
 - **Iniciar con Windows** escribe
   `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, valor
   `RendimientoWidget`, con la ruta completa del ejecutable. No necesita
@@ -255,13 +265,34 @@ frente.
 - **Sin telemetría ni cuentas**: no se envía ningún dato, ni siquiera
   anónimo.
 - **Solo escribe en tu equipo**: `config.ini` en tu perfil y, si lo activas,
-  el valor `RendimientoWidget` en la clave `Run` de tu usuario.
+  el valor `RendimientoWidget` en la clave `Run` de tu usuario. Si usaste el
+  instalador, este crea además `%LOCALAPPDATA%\Programs\Rendimiento` con el
+  widget y su desinstalador, los accesos directos del menú Inicio (y del
+  escritorio si lo marcaste) y la entrada `RendimientoWidget` en
+  `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall` para aparecer en
+  *Aplicaciones instaladas*; el desinstalador lo elimina todo.
 - **Sin permisos de administrador**: no toca el registro de sistema, ni
   `Program Files`, ni servicios.
 - Las métricas que muestra se leen en el momento de la API de Windows y no se
   guardan en ningún sitio.
 
 ## Desinstalación
+
+**Si lo instalaste con el instalador:**
+
+1. Abre **Configuración → Aplicaciones → Aplicaciones instaladas**, busca
+   *Rendimiento* y pulsa **Desinstalar** (o ejecuta
+   `%LOCALAPPDATA%\Programs\Rendimiento\RendimientoSetup.exe --uninstall`).
+2. Elige en la confirmación:
+   - **Sí**: desinstala y conserva la configuración.
+   - **No**: desinstala y borra también `%APPDATA%\RendimientoWidget\`.
+   - **Cancelar**: no hace nada.
+3. El desinstalador cierra el widget, borra los archivos de
+   `%LOCALAPPDATA%\Programs\Rendimiento`, los accesos directos del menú Inicio
+   y del escritorio, el inicio automático y la entrada de *Aplicaciones
+   instaladas*.
+
+**Si usas la versión portátil:**
 
 1. Clic derecho en el widget o en el icono de la bandeja → *Salir*.
 2. Si activaste *Iniciar con Windows*, desactívalo antes desde el menú (o
@@ -271,9 +302,6 @@ frente.
 4. Opcional: borra la carpeta `%APPDATA%\RendimientoWidget` para eliminar
    también la configuración.
 
-No hay instalador ni entradas en *Aplicaciones instaladas*: es un ejecutable
-portátil.
-
 ## Licencia y créditos
 
 - Autor: **Juan Gabriel Soto** ([@juan5440](https://github.com/juan5440)).
@@ -282,5 +310,8 @@ portátil.
   aviso de copyright y de licencia.
 - Hecho en Rust sin dependencias externas: solo la API de Windows (GDI+,
   PDH, IP Helper, bandeja del sistema, Registro).
+- El icono de la aplicación es propio. Los iconos de tecnologías y
+  herramientas del README son de sus respectivos proyectos (ver
+  [icons/LEEME.md](icons/LEEME.md)).
 - Para reportar problemas o mejoras, abre un *issue* en GitHub; para
   vulnerabilidades, sigue [SECURITY.md](../SECURITY.md).

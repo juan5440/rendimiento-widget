@@ -95,6 +95,35 @@ fn taskbar_created_msg() -> u32 {
     })
 }
 
+/// Icono de la aplicación (recurso `1` del ejecutable, incrustado en la
+/// compilación de publicación). Si no existe, se usa el icono genérico.
+fn app_icon(small: bool) -> HICON {
+    unsafe {
+        let instance = GetModuleHandleW(null());
+        let (cx, cy) = if small {
+            (GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON))
+        } else {
+            (GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON))
+        };
+        // rcedit incrusta el grupo de iconos con identificador 0; se prueban
+        // también 0 y 1 por si el recurso se numeró de otra forma.
+        for id in [0usize, 1usize] {
+            let icon = LoadImageW(
+                instance,
+                id as *const u16,
+                IMAGE_ICON,
+                cx,
+                cy,
+                LR_DEFAULTCOLOR,
+            );
+            if !icon.is_null() {
+                return icon as HICON;
+            }
+        }
+        LoadIconW(null_mut(), IDI_APPLICATION as *const u16)
+    }
+}
+
 /// Referencia al estado. Solo debe usarse cuando `state_ptr()` no es nulo.
 #[inline]
 fn state() -> &'static mut App {
@@ -466,7 +495,7 @@ impl App {
         nid.uFlags = flags;
         nid.uCallbackMessage = WM_TRAY;
         if flags & NIF_ICON != 0 {
-            nid.hIcon = LoadIconW(null_mut(), IDI_APPLICATION as *const u16);
+            nid.hIcon = app_icon(true);
         }
         if flags & NIF_TIP != 0 {
             fill_utf16(&mut nid.szTip, "Rendimiento — CPU, RAM, GPU, red y batería");
@@ -1002,12 +1031,12 @@ unsafe fn run_message_loop() {
         cbClsExtra: 0,
         cbWndExtra: 0,
         hInstance: hinstance,
-        hIcon: null_mut(),
+        hIcon: app_icon(false),
         hCursor: LoadCursorW(null_mut(), IDC_ARROW as *const u16),
         hbrBackground: null_mut(),
         lpszMenuName: null(),
         lpszClassName: class_w.as_ptr(),
-        hIconSm: null_mut(),
+        hIconSm: app_icon(true),
     };
     if RegisterClassExW(&wc) == 0 {
         return;
