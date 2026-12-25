@@ -1,0 +1,24 @@
+[package]
+name = "rendimiento-widget"
+version = "1.0.0"
+edition = "2021"
+description = "Widget ligero y transparente de rendimiento para Windows 11"
+authors = ["Juan Gabriel Soto <juansoto1.4.94@gmail.com>"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/juan5440/rendimiento-widget"
+publish = false
+
+[[bin]]
+name = "Rendimiento"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+incremental = false
