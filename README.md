@@ -110,9 +110,6 @@ Instalación desatendida y opciones (`--silent`, `--no-autostart`,
 - **[Guía de instalación](docs/INSTALACION.md)**: instalar con el instalador o
   en modo portátil, verificar la descarga, opciones de línea de comandos,
   actualizar, desinstalar y compilar desde el código fuente.
-- **[Publicar en GitHub](docs/PUBLICAR.md)**: cómo obtener y aplicar una
-  licencia libre, subir el repositorio, publicar versiones verificables y qué
-  credenciales públicas dan confianza (sin subir nunca secretos).
 - **[Política de seguridad](SECURITY.md)**: cómo notificar una vulnerabilidad y
   alcance del programa.
 
