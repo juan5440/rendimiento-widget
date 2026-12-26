@@ -1,0 +1,71 @@
+Rendimiento · widget de rendimiento para Linux (X11, x86_64)
+============================================================
+
+Widget de escritorio transparente y ligero que muestra en tiempo real CPU,
+memoria RAM, GPU (si el driver la expone), red y batería.
+
+Contenido del paquete
+---------------------
+  Rendimiento                      Binario estático (musl): no necesita instalar
+                                   Rust, GTK, Qt ni bibliotecas adicionales.
+  install.sh                       Instalador por usuario (sin sudo).
+  uninstall.sh                     Desinstalador por usuario.
+  rendimiento-widget.desktop.in    Lanzador para el menú de aplicaciones.
+  rendimiento-widget.svg           Icono de la aplicación.
+  LICENSE                          PolyForm Noncommercial 1.0.0 (ver abajo).
+
+Requisitos
+----------
+  - Linux x86_64 con sesión gráfica X11 (Xorg). En Wayland funciona a través
+    de XWayland, con las limitaciones de XWayland (posición, «siempre encima»
+    y bandeja pueden variar según el escritorio).
+  - Un compositor activo con soporte de ventanas ARGB (Cinnamon, MATE, Xfce,
+    KDE Plasma X11...). Probado en Linux Mint 22.3 Cinnamon (X11).
+  - Fuentes DejaVu Sans, Noto Sans o Liberation Sans (habituales en Linux).
+  - No usa atajos de teclado ni necesita permisos de administrador.
+
+Instalar
+--------
+  tar -xzf Rendimiento-1.1.0-linux-x86_64.tar.gz
+  cd Rendimiento-1.1.0-linux-x86_64
+  sh install.sh                  # instala en ~/.local y abre el widget
+  sh install.sh --autostart      # además lo inicia con la sesión
+  sh install.sh --help           # opciones (--prefix DIR, --no-run)
+
+Sin instalar (temporal):
+  ./Rendimiento &                # puede ejecutarse desde esta misma carpeta
+
+Uso
+---
+  - Arrastrar con el botón izquierdo para moverlo.
+  - Rueda del ratón sobre el widget: opacidad ±5 % (con Mayús, ±1 %).
+  - Clic derecho en el widget o clic (izquierdo o derecho) en el icono de la
+    bandeja: menú contextual (siempre encima, permitir clic a través, iniciar
+    con la sesión, opacidad actual, ±5 %, submenú de ajuste fino ±1 % y
+    valores de 20 % a 100 %, restablecer posición, salir). También funciona
+    «Mayús + rueda» para pasos de ±1 %.
+  - Opacidad mínima: 20 %. Máxima: 100 %.
+  - Si se activa «clic a través», todos los clics del ratón atraviesan el
+    widget. Para recuperarlo: pulsa en el icono de la bandeja (abre el menú;
+    elige «Quitar «clic a través» (recuperar widget)»), vuelve a ejecutar
+    «Rendimiento» (lo recupera, lo trae al frente y abre el menú) o reinicia
+    el widget (el modo no se guarda).
+  - Configuración: $XDG_CONFIG_HOME/rendimiento-widget/config.ini
+    (normalmente ~/.config/rendimiento-widget/config.ini).
+
+Desinstalar
+-----------
+  sh uninstall.sh                # conserva la configuración
+  sh uninstall.sh --purge        # borra también la configuración
+
+Documentación completa
+----------------------
+  https://github.com/juan5440/rendimiento-widget/blob/main/docs/LINUX.md
+  https://github.com/juan5440/rendimiento-widget
+
+Licencia
+--------
+  PolyForm Noncommercial License 1.0.0 (texto completo en LICENSE).
+  El uso con fines comerciales requiere autorización previa y por escrito
+  del autor: juansoto1.4.94@gmail.com
+  Copyright (c) 2026 Juan Gabriel Soto.

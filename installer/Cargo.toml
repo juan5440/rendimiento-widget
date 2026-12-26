@@ -1,10 +1,10 @@
 [package]
 name = "rendimiento-installer"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 description = "Instalador y desinstalador de Rendimiento para Windows 11"
 authors = ["Juan Gabriel Soto <juansoto1.4.94@gmail.com>"]
-license = "MIT"
+license = "PolyForm-Noncommercial-1.0.0"
 publish = false
 
 [workspace]

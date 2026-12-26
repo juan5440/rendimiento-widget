@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Rendimiento
+GenericName=Monitor de rendimiento
+Comment=Widget ligero de rendimiento (CPU, memoria, GPU, red y batería)
+Exec=@EXEC@
+Icon=rendimiento-widget
+Terminal=false
+Categories=Utility;Monitor;
+Keywords=rendimiento;cpu;ram;gpu;red;bateria;widget;
+StartupNotify=false
+SingleMainWindow=true

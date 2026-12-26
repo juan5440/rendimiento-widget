@@ -1,11 +1,12 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>
 //! Configuración persistente (posición, opacidad, siempre encima).
 //! Se guarda en `%APPDATA%\RendimientoWidget\config.ini`.
 
 use std::fs;
 use std::path::PathBuf;
 
-pub const OPACITY_MIN: f32 = 0.35;
+pub const OPACITY_MIN: f32 = 0.20;
 pub const OPACITY_MAX: f32 = 1.0;
 pub const OPACITY_DEFAULT: f32 = 0.80;
 

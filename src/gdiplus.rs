@@ -1,4 +1,5 @@
-﻿// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>
 //! Envoltorio mínimo de la API plana de GDI+ (dibujo con antialiasing real
 //! y canal alfa sobre un mapa de bits de 32 bits premultiplicado).
 //!

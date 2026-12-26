@@ -1,2 +1,3 @@
-1980029f17e7eac442ea9919a51a1251e5b4cfc7cfe3bf3560b37eccbf24d165  Rendimiento.exe
-9298527aadcf5037c8a9b465fed2bbd7b57014e0b5229a68c51d201076381672  Rendimiento-Setup-1.0.0.exe
+a896b48886429ed3dd2e93d1fed7eba4c3d3a622a54ce99a9cfdab2b566450c0  Rendimiento.exe
+8c09239d75a0f210c14f28652baab65e21f3da45eafc7ab967166fe42b7d969e  Rendimiento-Setup-1.1.0.exe
+69495f77936b29f326f1fbbfcc5b862c5284001108ae0abbab1c211f3ac69588  Rendimiento-1.1.0-linux-x86_64.tar.gz

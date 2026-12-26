@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>
 //! Recolección de métricas del sistema con el mínimo coste posible.
 //!
 //! - CPU: `GetSystemTimes` (dos llamadas a kernel32 por segundo).

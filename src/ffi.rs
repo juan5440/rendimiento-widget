@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>
 //! Declaraciones mínimas de la API de Windows que usa el widget.
 //!
 //! Están escritas a mano (sin `windows-sys` ni `windows`) para que el
@@ -304,7 +305,6 @@ pub const WM_TIMER: u32 = 0x0113;
 pub const WM_MOUSEWHEEL: u32 = 0x020A;
 pub const WM_EXITSIZEMOVE: u32 = 0x0232;
 pub const WM_DPICHANGED: u32 = 0x02E0;
-pub const WM_HOTKEY: u32 = 0x0312;
 pub const WM_RBUTTONUP: u32 = 0x0205;
 pub const WM_RBUTTONDOWN: u32 = 0x0204;
 pub const WM_LBUTTONDOWN: u32 = 0x0201;
@@ -331,11 +331,6 @@ pub const TPM_RIGHTBUTTON: u32 = 0x0002;
 pub const TPM_RETURNCMD: u32 = 0x0100;
 pub const TPM_TOPALIGN: u32 = 0x0000;
 pub const TPM_LEFTALIGN: u32 = 0x0000;
-
-pub const MOD_ALT: u32 = 0x0001;
-pub const MOD_CONTROL: u32 = 0x0002;
-pub const MOD_SHIFT: u32 = 0x0004;
-pub const MOD_NOREPEAT: u32 = 0x4000;
 
 /// Mensaje propio: otra instancia recién lanzada pide recuperar el widget.
 pub const WM_RECOVER: u32 = 0x8000 + 1;
@@ -473,8 +468,6 @@ unsafe extern "system" {
     pub fn GetWindowLongPtrW(hWnd: HWND, nIndex: i32) -> isize;
     pub fn GetCursorPos(lpPoint: *mut POINT) -> BOOL;
     pub fn LoadCursorW(hInstance: HINSTANCE, lpCursorName: *const u16) -> HCURSOR;
-    pub fn RegisterHotKey(hWnd: HWND, id: i32, fsModifiers: u32, vk: u32) -> BOOL;
-    pub fn UnregisterHotKey(hWnd: HWND, id: i32) -> BOOL;
     pub fn FindWindowW(lpClassName: *const u16, lpWindowName: *const u16) -> HWND;
     pub fn LoadIconW(hInstance: HINSTANCE, lpIconName: *const u16) -> HICON;
     pub fn LoadImageW(

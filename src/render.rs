@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>
 //! Dibujo del widget.
 //!
 //! Todo se pinta con GDI+ en un DIB de 32 bits con alfa premultiplicado

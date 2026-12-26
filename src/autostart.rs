@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>
 //! Inicio automático con Windows mediante la clave `Run` del usuario actual
 //! (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`). No requiere permisos
 //! de administrador ni acceso al registro de otros usuarios.

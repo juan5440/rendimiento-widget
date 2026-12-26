@@ -1,10 +1,14 @@
-# Guía de instalación · Rendimiento
+# Guía de instalación · Rendimiento (Windows)
 
-Cómo instalar, verificar, actualizar y desinstalar **Rendimiento**, y cómo
-compilarlo desde el código fuente.
+Cómo instalar, verificar, actualizar y desinstalar **Rendimiento** en Windows,
+y cómo compilarlo desde el código fuente. Para Linux, consulta
+[LINUX.md](LINUX.md).
 
 - Si solo quieres aprender a usarlo: [USUARIO.md](USUARIO.md).
-- Si quieres publicar el proyecto en GitHub y elegir licencia: [PUBLICAR.md](PUBLICAR.md).
+- Si quieres publicar el proyecto en GitHub y revisar la licencia:
+  [PUBLICAR.md](PUBLICAR.md).
+- Licencia del proyecto: **PolyForm Noncommercial 1.0.0** (ver
+  [LICENSE](../LICENSE)).
 
 ## 1. Requisitos
 
@@ -27,11 +31,13 @@ Abre la página de versiones publicada:
 Descarga el instalador y, si quieres verificar la descarga, el archivo de
 huellas:
 
-- `Rendimiento-Setup-1.0.0.exe` (instalador; ~732 KB)
-- `SHA256SUMS.txt` (huellas SHA-256 del instalador y del widget portátil)
+- `Rendimiento-Setup-1.1.0.exe` (instalador; 748 544 bytes, ~731 KB)
+- `SHA256SUMS.txt` (huellas SHA-256 del widget, del instalador y del paquete
+  Linux)
 
-En la misma *Release* está también `Rendimiento.exe` por si prefieres la
-versión portátil (apartado 3).
+En la misma *Release* están también `Rendimiento.exe` (versión portátil,
+apartado 3) y `Rendimiento-1.1.0-linux-x86_64.tar.gz` (paquete para Linux,
+ver [LINUX.md](LINUX.md)).
 
 ### 2.2. Verificar la descarga (recomendado)
 
@@ -39,15 +45,16 @@ Abre PowerShell en la carpeta donde hayas descargado los archivos:
 
 ```powershell
 Get-Content .\SHA256SUMS.txt
-Get-FileHash .\Rendimiento-Setup-1.0.0.exe -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() }
+Get-FileHash .\Rendimiento-Setup-1.1.0.exe -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() }
 ```
 
 La huella del instalador debe coincidir con su línea en `SHA256SUMS.txt`. Las
-huellas de la versión 1.0.0 incluidas en `dist/SHA256SUMS.txt` son:
+huellas de la versión 1.1.0 incluidas en `dist/SHA256SUMS.txt` son:
 
 ```text
-1980029f17e7eac442ea9919a51a1251e5b4cfc7cfe3bf3560b37eccbf24d165  Rendimiento.exe
-9298527aadcf5037c8a9b465fed2bbd7b57014e0b5229a68c51d201076381672  Rendimiento-Setup-1.0.0.exe
+a896b48886429ed3dd2e93d1fed7eba4c3d3a622a54ce99a9cfdab2b566450c0  Rendimiento.exe
+8c09239d75a0f210c14f28652baab65e21f3da45eafc7ab967166fe42b7d969e  Rendimiento-Setup-1.1.0.exe
+69495f77936b29f326f1fbbfcc5b862c5284001108ae0abbab1c211f3ac69588  Rendimiento-1.1.0-linux-x86_64.tar.gz
 ```
 
 Si no coincide, no ejecutes el archivo y vuelve a descargarlo de la fuente
@@ -55,18 +62,19 @@ oficial. Puedes quitar la marca de Internet (bloqueo de zona) del archivo
 descargado con:
 
 ```powershell
-Unblock-File .\Rendimiento-Setup-1.0.0.exe
+Unblock-File .\Rendimiento-Setup-1.1.0.exe
 ```
 
 > **Aviso de SmartScreen.** Como ni el instalador ni el widget están firmados
 > con un certificado de código (son de pago), Windows puede mostrar «Windows ha
 > protegido su PC». Pulsa *Más información* → *Ejecutar de todas formas* una
 > sola vez, **después** de comprobar el SHA-256. Si el archivo procede de la
-> *Release* oficial y la huella coincide, es seguro.
+> *Release* oficial y la huella coincide, es seguro. El código fuente es
+> público y se puede compilar uno mismo (apartado 4).
 
 ### 2.3. Ejecutar el instalador
 
-Haz doble clic en `Rendimiento-Setup-1.0.0.exe`. Se abre una ventana con el
+Haz doble clic en `Rendimiento-Setup-1.1.0.exe`. Se abre una ventana con el
 icono de la aplicación y tres casillas (marcadas por defecto):
 
 | Casilla | Qué hace |
@@ -94,9 +102,8 @@ solo para tu usuario:
    widget. Si no, muestra un aviso de instalación completada y puedes cerrar
    el instalador.
 
-La primera vez que se ejecuta, el instalador ya indica si Rendimiento está
-instalado; en ese caso el botón principal pasa a ser **Reinstalar** y se activa
-**Desinstalar**.
+Al abrirse, el instalador ya indica si Rendimiento está instalado; en ese caso
+el botón principal pasa a ser **Reinstalar** y se activa **Desinstalar**.
 
 ### 2.4. Instalación desatendida y opciones de línea de comandos
 
@@ -114,7 +121,7 @@ Ejemplos:
 
 ```powershell
 # Instalar sin interfaz, sin inicio automático y sin abrir el widget
-.\Rendimiento-Setup-1.0.0.exe --silent --no-autostart --no-desktop --no-run
+.\Rendimiento-Setup-1.1.0.exe --silent --no-autostart --no-desktop --no-run
 
 # Desinstalar sin interfaz conservando la configuración
 & "$env:LOCALAPPDATA\Programs\Rendimiento\RendimientoSetup.exe" --uninstall --silent
@@ -138,14 +145,16 @@ puedes arrastrarlo a la barra de tareas para tenerlo siempre visible).
 Configuración inicial:
 
 - **Movimiento**: arrastra el widget con el botón izquierdo.
-- **Opacidad**: rueda del ratón (±5 %), Mayús + rueda (±1 %) o menú
-  contextual (clic derecho) → *Ajuste fino y valores*.
+- **Opacidad (20 % a 100 %)**: rueda del ratón (±5 %), Mayús + rueda (±1 %) o
+  menú contextual (clic derecho) → *Ajuste fino y valores (20 % a 100 %)*.
 - **Inicio automático**: clic derecho → *Iniciar con Windows*, o vuelve a
   ejecutar el instalador. Se guarda en
   `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, valor
   `RendimientoWidget`.
 - **Posición y opacidad**: se guardan en
   `%APPDATA%\RendimientoWidget\config.ini` al salir (o al cambiarlas).
+- **Sin atajos de teclado**: desde la 1.1.0 no hay atajos globales; todo se
+  maneja con el ratón.
 
 ### 2.6. Actualizar
 
@@ -157,7 +166,10 @@ Configuración inicial:
 3. La configuración es compatible entre versiones 1.x. Si una versión futura
    cambiara el formato, se indicaría en las notas de la *Release*.
 
-No hace falta desinstalar antes de actualizar.
+No hace falta desinstalar antes de actualizar. Al actualizar desde la 1.0.0,
+`config.ini` se conserva tal cual: la 1.1.0 admite opacidades desde el 20 %
+(la 1.0.0 tenía un mínimo del 35 %) y cualquier valor fuera del rango
+20–100 % se ajusta al límite.
 
 ### 2.7. Desinstalar
 
@@ -188,8 +200,8 @@ toca la configuración si eliges borrarla.
    Get-Content .\SHA256SUMS.txt
    ```
 
-   La huella del widget en la versión 1.0.0 es
-   `1980029f17e7eac442ea9919a51a1251e5b4cfc7cfe3bf3560b37eccbf24d165`.
+   La huella del widget en la versión 1.1.0 es
+   `a896b48886429ed3dd2e93d1fed7eba4c3d3a622a54ce99a9cfdab2b566450c0`.
 3. Colócalo en una carpeta estable (por ejemplo `%LOCALAPPDATA%\Programs\Rendimiento\`)
    y ábrelo con doble clic. No lo dejes en Descargas si vas a activar *Iniciar
    con Windows*.
@@ -207,6 +219,10 @@ borra el ejecutable y, si quieres, `%APPDATA%\RendimientoWidget\`.
 
 ## 4. Compilar desde el código fuente
 
+La versión de Windows se compila con `scripts\build.ps1`. La de Linux tiene
+sus propios pasos (`scripts\build-linux.ps1` o compilación nativa en Linux),
+descritos en [LINUX.md](LINUX.md#14-compilar-desde-el-código-fuente).
+
 ### 4.1. Requisitos
 
 - Windows 10/11 x64.
@@ -221,16 +237,20 @@ borra el ejecutable y, si quieres, `%APPDATA%\RendimientoWidget\`.
   rustup run stable-x86_64-pc-windows-gnu cargo --version
   ```
 
-- **No hay dependencias externas de Rust**: ni el widget ni el instalador
-  declaran crates en `Cargo.toml`; no hay que descargar nada de crates.io.
+- **El widget y el instalador de Windows no tienen dependencias externas de
+  Rust**: no declaran crates en `Cargo.toml`; no hay que descargar nada de
+  crates.io. El crate `linux/` sí usa crates de terceros fijados en
+  `linux/Cargo.lock` (`x11rb`, `tiny-skia`, `ab_glyph`, `libc` y sus
+  dependencias), que se descargan de crates.io al compilarlo.
 - PowerShell 5.1 o superior para los scripts de `scripts/`.
 - Para incrustar icono, manifiesto y versión, `scripts/build.ps1` descarga
   **rcedit v2.0.0** (un único ejecutable independiente) en `tools/` y
   comprueba su SHA-256:
   `3e7801db1a5edbec91b49a24a094aad776cb4515488ea5a4ca2289c400eade2a`.
 - Este proyecto se compiló y probó con **Rust 1.96.0**
-  (`x86_64-pc-windows-gnu`). Versiones estables recientes de Rust también
-  deberían funcionar (el código usa `offset_of!`, disponible desde Rust 1.77).
+  (`x86_64-pc-windows-gnu`, y `x86_64-unknown-linux-musl` para Linux).
+  Versiones estables recientes de Rust también deberían funcionar (el código
+  Windows usa `offset_of!`, disponible desde Rust 1.77).
 
 ### 4.2. Compilación completa con `scripts\build.ps1` (recomendada)
 
@@ -243,12 +263,12 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 El script:
 
 1. Comprueba que la versión de `Cargo.toml` y la de `installer\Cargo.toml`
-   coinciden (`1.0.0`) y cierra cualquier `Rendimiento.exe` que se ejecute
+   coinciden (`1.1.0`) y cierra cualquier `Rendimiento.exe` que se ejecute
    desde este repositorio (si no, el enlazador no puede reemplazarlo).
 2. Compila el widget con `cargo build --release`.
 3. Aplica rcedit a `target\release\Rendimiento.exe`: icono
    `assets\rendimiento.ico`, manifiesto `assets\app.manifest` (DPI
-   *PerMonitorV2*, Common Controls v6, `asInvoker`) y versión `1.0.0.0` con
+   *PerMonitorV2*, Common Controls v6, `asInvoker`) y versión `1.1.0.0` con
    sus textos.
 4. Copia el widget ya decorado a `installer\payload\Rendimiento.exe` (carga
    útil que el instalador incrusta con `include_bytes!`) y compila el
@@ -257,8 +277,9 @@ El script:
    propios).
 6. Copia los resultados a `dist\`:
    - `dist\Rendimiento.exe`
-   - `dist\Rendimiento-Setup-1.0.0.exe`
-   - `dist\SHA256SUMS.txt` (huellas SHA-256 de los dos archivos)
+   - `dist\Rendimiento-Setup-1.1.0.exe`
+7. Regenera `dist\SHA256SUMS.txt` con las huellas de los archivos de `dist\`
+   (incluido `Rendimiento-1.1.0-linux-x86_64.tar.gz` si ya existe).
 
 Por defecto usa el toolchain portátil
 `%LOCALAPPDATA%\RustToolchain\toolchain` y `CARGO_HOME` en
@@ -306,7 +327,7 @@ $rcedit = ".\tools\rcedit-x64.exe"   # rcedit v2.0.0 ya verificado por build.ps1
 & $rcedit .\target\release\Rendimiento.exe `
   --set-icon .\assets\rendimiento.ico `
   --application-manifest .\assets\app.manifest `
-  --set-file-version 1.0.0.0 --set-product-version 1.0.0.0 `
+  --set-file-version 1.1.0.0 --set-product-version 1.1.0.0 `
   --set-version-string "ProductName" "Rendimiento" `
   --set-version-string "FileDescription" "Widget de rendimiento para Windows 11" `
   --set-version-string "CompanyName" "Juan Gabriel Soto" `
@@ -319,17 +340,20 @@ $rcedit = ".\tools\rcedit-x64.exe"   # rcedit v2.0.0 ya verificado por build.ps1
 
 ### 4.4. Estructura de la compilación
 
-El repositorio contiene dos crates independientes:
+El repositorio contiene tres crates independientes: el crate raíz
+(`Cargo.toml`) para el widget `Rendimiento.exe`, `installer/` para el
+instalador `RendimientoSetup.exe` y `linux/` para el widget de Linux
+(`Rendimiento` para X11):
 
-- el crate raíz (`Cargo.toml`) compila el widget `Rendimiento.exe`;
-- `installer/` tiene su propio `[workspace]` y `Cargo.toml`, y compila
-  `RendimientoSetup.exe`. El widget va incrustado como bytes en
-  `installer/payload/Rendimiento.exe` (generado por `scripts/build.ps1` y no
-  versionado).
+- `installer/` tiene su propio `[workspace]` y `Cargo.toml`. El widget va
+  incrustado como bytes en `installer/payload/Rendimiento.exe` (generado por
+  `scripts/build.ps1` y no versionado).
+- `linux/` tiene su propio `[workspace]`, `Cargo.toml` y `Cargo.lock`; se
+  explica en [LINUX.md](LINUX.md).
 
 | Archivo | Función |
 | --- | --- |
-| `src/main.rs` | Ventana por capas, bucle de mensajes, animación, menú, bandeja, carga del icono, atajos y gancho de ratón. |
+| `src/main.rs` | Ventana por capas, bucle de mensajes, animación, menú, bandeja, carga del icono y gancho de ratón. |
 | `src/metrics.rs` | CPU (`GetSystemTimes`), RAM (`GlobalMemoryStatusEx`), GPU (PDH), red (`GetIfTable2`) y batería (`GetSystemPowerStatus`). |
 | `src/render.rs` | Dibujo con GDI+ sobre un DIB premultiplicado, caché de la capa estática y animación. |
 | `src/gdiplus.rs` | Declaraciones y carga dinámica de GDI+. |
@@ -341,21 +365,26 @@ El repositorio contiene dos crates independientes:
 | `assets/rendimiento.ico` | Icono multi-resolución (16, 24, 32, 48, 64, 128 y 256 px, fotogramas PNG). |
 | `assets/app.manifest` | Manifiesto común: DPI *PerMonitorV2*, Common Controls v6, `asInvoker`, compatibilidad Windows 10/11. |
 | `scripts/make-icon.ps1` | Dibuja el icono con `System.Drawing` y genera el `.ico` y `docs/icon.png`. |
-| `scripts/build.ps1` | Compila todo, aplica rcedit y actualiza `dist\` y `dist\SHA256SUMS.txt`. |
+| `scripts/build.ps1` | Compila el widget y el instalador de Windows, aplica rcedit y actualiza `dist\` y `dist\SHA256SUMS.txt`. |
+| `scripts/build-linux.ps1` | Compila el crate `linux/` para `x86_64-unknown-linux-musl` y crea `dist\Rendimiento-1.1.0-linux-x86_64.tar.gz`. |
+| `linux/` | Crate independiente del widget para Linux (X11): ver [LINUX.md](LINUX.md). |
 | `docs/icons/` | Iconos SVG de tecnologías, herramientas e indicadores del README (ver `docs/icons/LEEME.md`). |
 
 ### 4.5. Verificación de la compilación
 
 - `cargo test` debe terminar con `2 passed` y
   `cargo test --manifest-path installer\Cargo.toml` con `1 passed`.
+- `cargo test --manifest-path linux/Cargo.toml` debe terminar con `4 passed`
+  (requiere el código de `linux/`, ver [LINUX.md](LINUX.md)).
 - Ejecuta `dist\Rendimiento.exe` y comprueba que aparece el widget con su icono
   en la bandeja, que CPU/RAM/GPU/red/batería se actualizan, y que el menú
-  contextual, la bandeja y el modo «clic a través» funcionan.
-- Ejecuta `dist\Rendimiento-Setup-1.0.0.exe`, instala, comprueba los accesos
-  directos, la entrada en *Aplicaciones instaladas* y el icono; después
-  desinstala y comprueba que no quedan archivos ni claves.
-- El tamaño típico es ~385 KB para el widget (394 240 bytes) y ~732 KB para el
-  instalador (749 056 bytes).
+  contextual (sin atajos de teclado), la bandeja y el modo «clic a través»
+  funcionan, con opacidad de 20 % a 100 %.
+- Ejecuta `dist\Rendimiento-Setup-1.1.0.exe`, instala, comprueba los accesos
+  directos, la entrada en *Aplicaciones instaladas* (versión `1.1.0`) y el
+  icono; después desinstala y comprueba que no quedan archivos ni claves.
+- El tamaño típico es 393 728 bytes (~385 KB) para el widget y 748 544 bytes
+  (~731 KB) para el instalador.
 - Las huellas de una recompilación propia pueden no ser idénticas a las de
   `dist/SHA256SUMS.txt` (dependen de la versión exacta de Rust y del enlazador).
   Lo que importa es que el archivo publicado coincida con su huella y que la
@@ -377,11 +406,18 @@ El repositorio contiene dos crates independientes:
 | Otros | Nada más | Nada más |
 
 Valores de la clave de desinstalación: `DisplayName` (`Rendimiento`),
-`DisplayVersion` (`1.0.0`), `Publisher` (`Juan Gabriel Soto`), `DisplayIcon`
+`DisplayVersion` (`1.1.0`), `Publisher` (`Juan Gabriel Soto`), `DisplayIcon`
 (ruta del widget, índice 0), `InstallLocation`, `UninstallString`
 (`"...\RendimientoSetup.exe" --uninstall`), `QuietUninstallString`
 (`"...\RendimientoSetup.exe" --uninstall --silent`), `HelpLink`,
 `URLInfoAbout`, `NoModify` = 1, `NoRepair` = 1 y `EstimatedSize` (KB).
+
+En Linux, las rutas son `~/.local/bin/Rendimiento`,
+`~/.local/share/applications/rendimiento-widget.desktop`,
+`~/.local/share/icons/hicolor/scalable/apps/rendimiento-widget.svg`,
+`~/.local/share/doc/rendimiento-widget/LICENSE` y
+`~/.config/rendimiento-widget/config.ini`; ver
+[LINUX.md](LINUX.md#15-contenido-del-paquete-y-rutas).
 
 ## 6. Problemas de instalación y desinstalación
 

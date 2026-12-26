@@ -171,6 +171,8 @@ Copy-Item $widgetBuilt $distWidget -Force
 Copy-Item $setupBuilt $distSetup -Force
 
 $files = @("Rendimiento.exe", ("Rendimiento-Setup-{0}.exe" -f $widgetVersion))
+$linuxTar = "Rendimiento-{0}-linux-x86_64.tar.gz" -f $widgetVersion
+if (Test-Path (Join-Path $dist $linuxTar)) { $files += $linuxTar }
 $lines = foreach ($name in $files) {
     $h = (Get-FileHash (Join-Path $dist $name) -Algorithm SHA256).Hash.ToLowerInvariant()
     "{0}  {1}" -f $h, $name

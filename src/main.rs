@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>
 //! Widget de rendimiento para Windows 11.
 //!
 //! - Ventana emergente por capas (`WS_EX_LAYERED`), sin foco, oculta de la barra
@@ -28,8 +29,6 @@ use render::{Frame, GdiplusGuard, Renderer};
 
 const TIMER_SAMPLE: usize = 1;
 const TIMER_ANIM: usize = 2;
-const HOTKEY_CLICK_THROUGH: i32 = 1;
-const HOTKEY_CLICK_THROUGH_ALT: i32 = 2;
 
 const CLASS_NAME: &str = "RendimientoWidgetClass";
 const WINDOW_TITLE: &str = "Rendimiento";
@@ -47,7 +46,9 @@ const IDM_OPACITY_FINE_DOWN: u32 = 9;
 /// Los comandos `IDM_OPACITY_PRESET_BASE + i` fijan `OPACITY_PRESETS[i]` %.
 const IDM_OPACITY_PRESET_BASE: u32 = 100;
 /// Valores predefinidos de opacidad (en %), de más opaco a más transparente.
-const OPACITY_PRESETS: [i32; 14] = [100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35];
+const OPACITY_PRESETS: [i32; 17] = [
+    100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20,
+];
 
 /// Duración de la transición animada entre dos muestras (segundos).
 const ANIM_DURATION: f32 = 0.25;
@@ -243,10 +244,6 @@ struct App {
     anim: Option<Anim>,
     anim_timer_on: bool,
     click_through: bool,
-    /// Si el atajo principal (Ctrl+Alt+L) quedó registrado de verdad.
-    hotkey_primary: bool,
-    /// Si el atajo alternativo (Ctrl+Alt+Mayús+L) quedó registrado.
-    hotkey_alt: bool,
     /// Si el icono de la bandeja del sistema está puesto.
     tray_added: bool,
     /// Gancho global de ratón para detectar el clic derecho sobre el widget
@@ -278,8 +275,6 @@ impl App {
             anim: None,
             anim_timer_on: false,
             click_through: false,
-            hotkey_primary: false,
-            hotkey_alt: false,
             tray_added: false,
             mouse_hook: null_mut(),
             swallow_right_up: false,
@@ -325,22 +320,6 @@ impl App {
             h,
             SWP_NOZORDER | SWP_NOACTIVATE,
         );
-
-        // Atajos globales para activar/desactivar el modo "clic a través".
-        // Si otro programa ya tiene Ctrl+Alt+L, se usa el alternativo
-        // Ctrl+Alt+Mayús+L (y el menú lo indica).
-        self.hotkey_primary = RegisterHotKey(
-            self.hwnd,
-            HOTKEY_CLICK_THROUGH,
-            MOD_CONTROL | MOD_ALT | MOD_NOREPEAT,
-            b'L' as u32,
-        ) != 0;
-        self.hotkey_alt = RegisterHotKey(
-            self.hwnd,
-            HOTKEY_CLICK_THROUGH_ALT,
-            MOD_CONTROL | MOD_ALT | MOD_SHIFT | MOD_NOREPEAT,
-            b'L' as u32,
-        ) != 0;
 
         // Primera muestra: se pinta sin animación para que aparezca de inmediato.
         let s = self.sampler.sample();
@@ -526,7 +505,7 @@ impl App {
         fill_utf16(&mut nid.szInfoTitle, "Rendimiento");
         fill_utf16(
             &mut nid.szInfo,
-            "Modo «clic a través» activado. Para recuperar el widget: haz clic derecho sobre él (o pulsa Ctrl+Alt+L / doble clic en este icono).",
+            "Modo «clic a través» activado. Para recuperar el widget: haz clic derecho sobre él (o doble clic en este icono).",
         );
         Shell_NotifyIconW(NIM_MODIFY, &nid);
     }
@@ -566,7 +545,7 @@ impl App {
         self.redraw();
     }
 
-    /// Fija la opacidad (0,35–1,00), la guarda y repinta de inmediato.
+    /// Fija la opacidad (0,20–1,00), la guarda y repinta de inmediato.
     unsafe fn set_opacity(&mut self, value: f32) {
         self.config.opacity = value.clamp(OPACITY_MIN, OPACITY_MAX);
         self.config.save();
@@ -708,7 +687,7 @@ impl App {
         }
     }
 
-    /// Detiene temporizadores y atajos antes de que la ventana se destruya.
+    /// Detiene temporizadores y el gancho de ratón antes de que la ventana se destruya.
     unsafe fn shutdown(&mut self) {
         self.stop_anim_timer();
         KillTimer(self.hwnd, TIMER_SAMPLE);
@@ -716,12 +695,6 @@ impl App {
         if !self.mouse_hook.is_null() {
             UnhookWindowsHookEx(self.mouse_hook);
             self.mouse_hook = null_mut();
-        }
-        if self.hotkey_primary {
-            UnregisterHotKey(self.hwnd, HOTKEY_CLICK_THROUGH);
-        }
-        if self.hotkey_alt {
-            UnregisterHotKey(self.hwnd, HOTKEY_CLICK_THROUGH_ALT);
         }
         self.save_position();
     }
@@ -732,15 +705,9 @@ impl App {
 // ---------------------------------------------------------------------------
 
 unsafe fn show_context_menu(hwnd: HWND) {
-    let (topmost, click_through, hotkey_primary, hotkey_alt, opacity) = {
+    let (topmost, click_through, opacity) = {
         let st = state();
-        (
-            st.config.topmost,
-            st.click_through,
-            st.hotkey_primary,
-            st.hotkey_alt,
-            st.config.opacity,
-        )
+        (st.config.topmost, st.click_through, st.config.opacity)
     };
     let autostart_on = autostart::is_enabled();
 
@@ -757,21 +724,15 @@ unsafe fn show_context_menu(hwnd: HWND) {
         IDM_TOPMOST,
         "Siempre encima",
     );
-    let hotkey_hint = match (hotkey_primary, hotkey_alt) {
-        (true, true) => "Ctrl+Alt+L / Ctrl+Alt+Mayús+L",
-        (true, false) => "Ctrl+Alt+L",
-        (false, true) => "Ctrl+Alt+Mayús+L",
-        (false, false) => "atajo no disponible",
-    };
     let click_label = if click_through {
-        format!("Quitar «clic a través» (recuperar widget)   ({hotkey_hint})")
+        "Quitar «clic a través» (recuperar widget)"
     } else {
-        format!("Permitir clic a través   ({hotkey_hint})")
+        "Permitir clic a través"
     };
     add(
         MF_STRING | if click_through { MF_CHECKED } else { 0 },
         IDM_CLICK_THROUGH,
-        &click_label,
+        click_label,
     );
     add(
         MF_STRING | if autostart_on { MF_CHECKED } else { 0 },
@@ -792,7 +753,7 @@ unsafe fn show_context_menu(hwnd: HWND) {
         "Más transparente   (-5 %)   - rueda ↓",
     );
 
-    // Submenú: pasos finos de 1 % y valores predefinidos de 35 % a 100 %.
+    // Submenú: pasos finos de 1 % y valores predefinidos de 20 % a 100 %.
     let sub = CreatePopupMenu();
     if !sub.is_null() {
         let sub_add = |flags: u32, id: u32, text: &str| {
@@ -814,7 +775,7 @@ unsafe fn show_context_menu(hwnd: HWND) {
             let flags = MF_STRING | if p == opacity_pct { MF_CHECKED } else { 0 };
             sub_add(flags, IDM_OPACITY_PRESET_BASE + i as u32, &format!("{p} %"));
         }
-        let w = wide("Ajuste fino y valores (35 % a 100 %)");
+        let w = wide("Ajuste fino y valores (20 % a 100 %)");
         AppendMenuW(menu, MF_POPUP, sub as usize, w.as_ptr());
     }
 
@@ -911,15 +872,6 @@ unsafe extern "system" fn wndproc(
                 TIMER_SAMPLE => st.on_sample_tick(),
                 TIMER_ANIM => st.on_anim_tick(),
                 _ => {}
-            }
-            0
-        }
-        WM_HOTKEY => {
-            if !state_ptr().is_null()
-                && (wparam as i32 == HOTKEY_CLICK_THROUGH
-                    || wparam as i32 == HOTKEY_CLICK_THROUGH_ALT)
-            {
-                state().toggle_click_through();
             }
             0
         }

@@ -1,0 +1,30 @@
+[package]
+name = "rendimiento-widget-linux"
+version = "1.1.0"
+edition = "2021"
+description = "Widget ligero y transparente de rendimiento para Linux (X11)"
+authors = ["Juan Gabriel Soto <juansoto1.4.94@gmail.com>"]
+license = "PolyForm-Noncommercial-1.0.0"
+readme = "../README.md"
+repository = "https://github.com/juan5440/rendimiento-widget"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "Rendimiento"
+path = "src/main.rs"
+
+[dependencies]
+x11rb = { version = "0.13", features = ["shape", "resource_manager"] }
+tiny-skia = "0.11"
+ab_glyph = "0.2"
+libc = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+incremental = false

@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>
 //! Declaraciones mínimas de Win32 para el instalador/desinstalador.
 
 #![allow(non_snake_case, non_camel_case_types, dead_code)]

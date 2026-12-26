@@ -2,18 +2,23 @@
 
 Guía completa para usar el widget **Rendimiento** en Windows 10/11 de 64 bits.
 Si solo quieres instalarlo, consulta [INSTALACION.md](INSTALACION.md). Para
-saber cómo se publica y con qué licencia, consulta
-[PUBLICAR.md](PUBLICAR.md).
+Linux, consulta [LINUX.md](LINUX.md). Para saber cómo se publica y con qué
+licencia, consulta [PUBLICAR.md](PUBLICAR.md).
+
+> La versión para **Linux** comparte la misma interfaz, opciones y menú
+> contextual (con *Iniciar con la sesión* en lugar de *Iniciar con Windows*, y
+> sin «clic derecho» sobre el widget cuando el «clic a través» está activo).
+> Esta guía describe Windows; para Linux usa [LINUX.md](LINUX.md).
 
 ## Índice
 
 1. [Qué es y qué muestra](#qué-es-y-qué-muestra)
 2. [Primeros pasos](#primeros-pasos)
 3. [Leer el widget](#leer-el-widget)
-4. [Moverlo, redimensionarlo y ajustar la opacidad](#moverlo-y-ajustar-la-opacidad)
+4. [Moverlo y ajustar la opacidad](#moverlo-y-ajustar-la-opacidad)
 5. [Menú contextual (clic derecho)](#menú-contextual-clic-derecho)
 6. [Modo «clic a través» y cómo recuperarlo](#modo-clic-a-través-y-cómo-recuperarlo)
-7. [Temporizadores, bandeja del sistema e inicio con Windows](#bandeja-del-sistema-e-inicio-con-windows)
+7. [Bandeja del sistema e inicio con Windows](#bandeja-del-sistema-e-inicio-con-windows)
 8. [Configuración](#configuración)
 9. [Preguntas frecuentes y solución de problemas](#preguntas-frecuentes-y-solución-de-problemas)
 10. [Privacidad](#privacidad)
@@ -38,12 +43,14 @@ No tiene ventana principal ni aparece en la barra de tareas: vive en el
 escritorio y en la bandeja del sistema. No se conecta a Internet ni envía
 datos.
 
-Requisitos: Windows 10 u 11 de 64 bits (probado en Windows 11 25H2, pantalla al
-125 %). No requiere permisos de administrador ni instalar nada más.
+Requisitos en Windows: Windows 10 u 11 de 64 bits (probado en Windows 11 25H2,
+pantalla al 125 %). No requiere permisos de administrador ni instalar nada
+más. En Linux, consulta los requisitos en [LINUX.md](LINUX.md) (X11 y
+`x86_64`).
 
 ## Primeros pasos
 
-1. Descarga `Rendimiento-Setup-1.0.0.exe` de la página de *Releases* de GitHub
+1. Descarga `Rendimiento-Setup-1.1.0.exe` de la página de *Releases* de GitHub
    (o `Rendimiento.exe` si prefieres no instalar nada) y, si quieres, verifica
    su SHA-256 con `SHA256SUMS.txt` (ver [INSTALACION.md](INSTALACION.md)).
 2. Si usas el **instalador**, ábrelo con doble clic: no pide administrador;
@@ -91,13 +98,15 @@ Notas de interpretación:
 
 - **Mover**: mantén pulsado el botón izquierdo sobre el widget y arrástralo a
   la posición que quieras. La posición se guarda al soltar.
-- **Opacidad / transparencia** (de 35 % a 100 %):
+- **Opacidad / transparencia** (de 20 % a 100 %):
   - **Rueda del ratón** sobre el widget: ±5 % por muesca.
   - **Mayús + rueda**: ±1 % (ajuste fino).
   - **Menú contextual** (clic derecho): muestra *Opacidad actual: NN %*,
     *Más opaco (+5 %)*, *Más transparente (-5 %)* y el submenú *Ajuste fino y
-    valores (35 % a 100 %)* con pasos de ±1 % y valores predefinidos (100 %,
-    95 %, 90 %… 35 %). El valor activo aparece marcado con ✓.
+    valores (20 % a 100 %)* con pasos de ±1 % y 17 valores predefinidos
+    (100 %, 95 %, 90 %… hasta 20 %). El valor activo aparece marcado con ✓.
+    En el 20 % las opciones de bajar opacidad se desactivan; en el 100 %, las de
+    subir.
   - En algunos equipos Windows solo entrega la rueda a la ventana activa; si
     la rueda no responde, usa el menú contextual.
 - **Buena combinación**: 80 %–90 % para uso normal; 50 %–60 % si quieres que
@@ -118,12 +127,13 @@ para abrir el menú:
 | **Opacidad actual: NN %** | Fila informativa (no se puede pulsar). |
 | **Más opaco (+5 %)** | Aumenta la opacidad un 5 %. |
 | **Más transparente (-5 %)** | Reduce la opacidad un 5 %. |
-| **Ajuste fino y valores (35 % a 100 %)** | Submenú con *Más opaco (+1 %)*, *Más transparente (-1 %)* y los valores 100 %, 95 %… 35 % (✓ en el actual). |
+| **Ajuste fino y valores (20 % a 100 %)** | Submenú con *Más opaco (+1 %)*, *Más transparente (-1 %)* y los valores 100 %, 95 %… hasta 20 % (✓ en el actual). |
 | **Restablecer posición** | Devuelve el widget a la esquina superior derecha. |
 | **Salir** | Cierra el widget guardando la configuración. |
 
-El menú indica entre paréntesis qué atajo está activo:
-`Ctrl+Alt+L`, `Ctrl+Alt+Mayús+L` o ambos.
+No hay atajos de teclado: toda la interacción es con el ratón (arrastrar, rueda
+y clic derecho o icono de la bandeja). En Linux, *Iniciar con Windows* aparece
+como *Iniciar con la sesión*.
 
 ## Modo «clic a través» y cómo recuperarlo
 
@@ -147,13 +157,11 @@ widget, vuelve a estar operativo.
      través» (recuperar widget)*.
    - Puedes arrastrar el icono fuera de la flecha `^` para tenerlo siempre a
      la vista.
-3. **Atajo global**: `Ctrl+Alt+L` (o `Ctrl+Alt+Mayús+L` si el primero está
-   ocupado por otro programa). Activa y desactiva el modo.
-4. **Abrir otra vez `Rendimiento.exe`**: no se crea una segunda copia; la
+3. **Abrir otra vez `Rendimiento.exe`**: no se crea una segunda copia; la
    instancia que ya está en marcha sale del modo «clic a través» y vuelve al
    frente. Es útil si usas un acceso directo en el escritorio o en el menú
    Inicio.
-5. **Reiniciar el widget**: ciérralo desde el Administrador de tareas
+4. **Reiniciar el widget**: ciérralo desde el Administrador de tareas
    (`Rendimiento.exe`) y ábrelo de nuevo; el modo no persiste.
 
 Al activar el modo, el icono de la bandeja muestra un aviso recordando estas
@@ -189,7 +197,7 @@ topmost=1
 | Clave | Significado |
 | --- | --- |
 | `x`, `y` | Posición de la ventana en píxeles físicos. Si no existen, el widget aparece arriba a la derecha. |
-| `opacity` | Opacidad entre `0.35` (35 %) y `1.000` (100 %). Por defecto `0.800`. |
+| `opacity` | Opacidad entre `0.20` (20 %) y `1.000` (100 %). Por defecto `0.800`. Los valores fuera de rango se ajustan al límite. |
 | `topmost` | `1` = siempre encima; `0` = ventana normal (puede quedar tapada). |
 
 - La posición se guarda al terminar de arrastrar; la opacidad y «siempre
@@ -210,10 +218,11 @@ su icono o vuelve a abrir `Rendimiento.exe`: se recupera y se trae al frente.
 
 **SmartScreen o el antivirus avisan al abrirlo.**
 El ejecutable no está firmado con un certificado de código (son de pago). Es
-habitual en proyectos pequeños de código abierto. Verifica el SHA-256 con
-`dist/SHA256SUMS.txt` (ver [INSTALACION.md](INSTALACION.md)) o compílalo tú
-mismo desde el código fuente. Si tu antivirus lo pone en cuarentena, añade una
-excepción solo si confías en el origen.
+habitual en proyectos pequeños mantenidos por una sola persona. Verifica el
+SHA-256 con `dist/SHA256SUMS.txt` (ver [INSTALACION.md](INSTALACION.md)) o
+compílalo tú mismo desde el código fuente (el código es público y se puede
+revisar). Si tu antivirus lo pone en cuarentena, añade una excepción solo si
+confías en el origen.
 
 **No aparece la fila de GPU.**
 Tu equipo no expone el contador de rendimiento de GPU (drivers WDDM antiguos).
@@ -234,15 +243,12 @@ Algunos equipos solo envían la rueda a la ventana activa; el widget no roba el
 foco a propósito. Usa el menú contextual (clic derecho → *Más opaco* / *Más
 transparente* / *Ajuste fino y valores*) o **Mayús + rueda**.
 
-**`Ctrl+Alt+L` no hace nada.**
-Otro programa puede estar capturando ese atajo. Prueba `Ctrl+Alt+Mayús+L`, haz
-clic derecho sobre el widget o en el icono de la bandeja, o vuelve a abrir
-`Rendimiento.exe`. El menú contextual indica qué atajo está registrado.
-
 **He activado «clic a través» y ya no puedo tocar el widget.**
 Haz **clic derecho sobre el widget**: el menú se abre siempre y el modo se
 desactiva. También funcionan el doble clic en el icono de la bandeja, volver a
-abrir `Rendimiento.exe` o reiniciarlo.
+abrir `Rendimiento.exe` o reiniciarlo. En Linux el clic derecho no llega al
+widget mientras el modo está activo: usa el icono de la bandeja o vuelve a
+ejecutar `Rendimiento` (ver [LINUX.md](LINUX.md)).
 
 **El widget se queda en la pantalla secundaria que he desconectado.**
 Se recoloca solo al detectar el cambio de pantallas; si no, clic derecho →
@@ -305,11 +311,19 @@ frente.
 ## Licencia y créditos
 
 - Autor: **Juan Gabriel Soto** ([@juan5440](https://github.com/juan5440)).
-- Licencia: **MIT** (ver [LICENSE](../LICENSE)). Puedes usar, copiar, modificar
-  y redistribuir el programa, también con fines comerciales, manteniendo el
-  aviso de copyright y de licencia.
-- Hecho en Rust sin dependencias externas: solo la API de Windows (GDI+,
-  PDH, IP Helper, bandeja del sistema, Registro).
+- Licencia: **PolyForm Noncommercial 1.0.0** (ver [LICENSE](../LICENSE)). El
+  código es público (*source-available*), pero **no es software libre ni de
+  código abierto**: puedes usar, copiar, modificar y redistribuir el programa
+  para fines **no comerciales** (uso personal, estudio, investigación,
+  organizaciones sin ánimo de lucro, instituciones educativas y organismos
+  públicos, entre otros), manteniendo la licencia y el aviso `Required Notice`.
+  **Cualquier uso comercial requiere autorización previa y por escrito del
+  autor** (`juansoto1.4.94@gmail.com`).
+- La versión 1.0.0 se publicó bajo licencia MIT; la 1.1.0 y posteriores se
+  distribuyen con PolyForm Noncommercial 1.0.0.
+- Hecho en Rust: en Windows sin dependencias externas, solo la API de Windows
+  (GDI+, PDH, IP Helper, bandeja del sistema, Registro); en Linux con `x11rb`,
+  `tiny-skia`, `ab_glyph` y `libc` (ver [LINUX.md](LINUX.md)).
 - El icono de la aplicación es propio. Los iconos de tecnologías y
   herramientas del README son de sus respectivos proyectos (ver
   [icons/LEEME.md](icons/LEEME.md)).

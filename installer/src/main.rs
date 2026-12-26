@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>
 //! Instalador y desinstalador de Rendimiento (Windows 10/11 x64).
 //!
 //! - Instala solo para el usuario actual en
@@ -26,7 +27,7 @@ use std::time::Duration;
 
 use ffi::*;
 
-const VERSION: &str = "1.0.0";
+const VERSION: &str = "1.1.0";
 const APP_NAME: &str = "Rendimiento";
 const WIDGET_EXE: &str = "Rendimiento.exe";
 const SETUP_EXE: &str = "RendimientoSetup.exe";

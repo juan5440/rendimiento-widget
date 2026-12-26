@@ -1,10 +1,10 @@
 [package]
 name = "rendimiento-widget"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
-description = "Widget ligero y transparente de rendimiento para Windows 11"
+description = "Widget ligero y transparente de rendimiento para Windows 11 y Linux"
 authors = ["Juan Gabriel Soto <juansoto1.4.94@gmail.com>"]
-license = "MIT"
+license = "PolyForm-Noncommercial-1.0.0"
 readme = "README.md"
 repository = "https://github.com/juan5440/rendimiento-widget"
 publish = false
