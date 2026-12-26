@@ -1,0 +1,11 @@
+# Archivos que deben conservar saltos de línea LF en el árbol de trabajo
+.gitattributes -text
+linux/packaging/** -text
+linux/src/** -text
+linux/Cargo.toml -text
+linux/Cargo.lock -text
+scripts/*.ps1 -text
+dist/SHA256SUMS.txt -text
+LICENSE -text
+docs/LINUX.md -text
+linux/packaging/LEEME.txt -text
