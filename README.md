@@ -1,3 +1,4 @@
+<img width="748" height="562" alt="Captura de pantalla 2026-12-27 085738" src="https://github.com/user-attachments/assets/4e95f6fb-633f-416a-9c82-97a1e0ed8600" />
 # Rendimiento · widget de rendimiento para Windows 11 y Linux
 
 <img src="docs/icon.png" width="96" align="right" alt="Icono de Rendimiento">
@@ -19,7 +20,8 @@ Hay dos versiones con la misma interfaz y las mismas opciones:
 - **Linux x86_64 (X11)**: Rust puro con `x11rb` y `tiny-skia`, sin GTK, Qt ni
   Electron; binario estático (musl) empaquetado con un instalador por usuario.
 
-![vista](docs/preview.png)
+<img width="748" height="562" alt="Captura de pantalla 2026-12-27 085738" src="https://github.com/user-attachments/assets/688ef832-adc4-41df-a51b-8029c70c3e7a" />
+
 
 ## Requisitos
 
