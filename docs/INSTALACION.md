@@ -7,7 +7,7 @@ y cómo compilarlo desde el código fuente. Para Linux, consulta
 - Si solo quieres aprender a usarlo: [USUARIO.md](USUARIO.md).
 - Si quieres publicar el proyecto en GitHub y revisar la licencia:
   [PUBLICAR.md](PUBLICAR.md).
-- Licencia del proyecto: **PolyForm Noncommercial 1.0.0** (ver
+- Licencia del proyecto: **Apache 2.0 Noncommercial** (ver
   [LICENSE](../LICENSE)).
 
 ## 1. Requisitos

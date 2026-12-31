@@ -4,7 +4,7 @@
 
 [![Última versión](https://img.shields.io/github/v/release/juan5440/rendimiento-widget?style=flat-square&label=versi%C3%B3n&color=0ea5e9)](https://github.com/juan5440/rendimiento-widget/releases/latest)
 [![Descargas](https://img.shields.io/github/downloads/juan5440/rendimiento-widget/total?style=flat-square&label=descargas&color=22c55e)](https://github.com/juan5440/rendimiento-widget/releases)
-[![Licencia PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licencia-PolyForm%20Noncommercial%201.0.0-f59e0b?style=flat-square)](LICENSE)
+[![Licencia Apache 2.0 Noncommercial](https://img.shields.io/badge/licencia-Apache%202.0%20Noncommercial-f59e0b?style=flat-square)](LICENSE)
 [![Windows 11 x64](https://img.shields.io/badge/Windows%2011-x64-0078D4?style=flat-square&logo=windows11&logoColor=white)](#requisitos)
 [![Linux x86_64](https://img.shields.io/badge/Linux-x86__64-FCC624?style=flat-square&logo=linux&logoColor=black)](#requisitos)
 [![Rust 1.96](https://img.shields.io/badge/Rust-1.96-DEA584?style=flat-square&logo=rust&logoColor=white)](#tecnologías-y-herramientas)
@@ -150,7 +150,7 @@ requisitos, compilación y limitaciones: [**Guía de Linux**](docs/LINUX.md).
   uso, configuración XDG, límites de X11/XWayland, métricas en `/proc` y
   `/sys`, compilación nativa o cruzada y empaquetado.
 - **[Publicar en GitHub](docs/PUBLICAR.md)**: cómo se publica el proyecto con
-  su licencia PolyForm Noncommercial, credenciales verificables y *Releases*.
+  su licencia Apache 2.0 Noncommercial, credenciales verificables y *Releases*.
 - **[Política de seguridad](SECURITY.md)**: cómo notificar una vulnerabilidad y
   alcance del programa en Windows y Linux.
 
@@ -379,7 +379,7 @@ la confirmación del desinstalador); en Linux, `uninstall.sh --purge`.
 ```
 rendimiento-widget/
 ├─ Cargo.toml                  Widget para Windows (crate principal)
-├─ LICENSE                     PolyForm Noncommercial 1.0.0
+├─ LICENSE                     Apache 2.0 Noncommercial
 ├─ README.md
 ├─ SECURITY.md                 Política de seguridad
 ├─ src/                        Widget Windows (sin dependencias)
@@ -572,12 +572,12 @@ que el archivo que uses salga de una compilación del código publicado o de una
 
 ## Licencia
 
-**PolyForm Noncommercial 1.0.0** © 2026 Juan Gabriel Soto
+**Apache 2.0 Noncommercial** © 2026 Juan Gabriel Soto
 ([@juan5440](https://github.com/juan5440)). Consulta [LICENSE](LICENSE).
 
 - El código fuente es público (*source-available*), pero **no es software
-  libre ni código abierto** según la OSI: la licencia PolyForm Noncommercial
-  1.0.0 permite usar, copiar, modificar y redistribuir el programa para
+  libre ni código abierto** según la OSI: la licencia Apache 2.0 Noncommercial
+  permite usar, copiar, modificar y redistribuir el programa para
   **cualquier fin no comercial** (uso personal, investigación, estudio,
   organizaciones sin ánimo de lucro, instituciones educativas y organismos
   públicos, entre otros), conservando la licencia y el aviso `Required Notice`.
@@ -588,7 +588,7 @@ que el archivo que uses salga de una compilación del código publicado o de una
   `juansoto1.4.94@gmail.com` indicando el uso previsto.
 - La versión **1.0.0**, ya publicada, se distribuyó bajo licencia MIT; quien
   la haya obtenido puede seguir usando esa copia según MIT. A partir de la
-  versión **1.1.0** se aplica PolyForm Noncommercial 1.0.0.
+  versión **1.1.0** se aplica Apache 2.0 Noncommercial.
 - Los iconos de terceros en `docs/icons/` tienen sus propias licencias y marcas
   (ver [docs/icons/LEEME.md](docs/icons/LEEME.md)); los iconos propios de la
   aplicación y de los indicadores forman parte del proyecto.

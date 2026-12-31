@@ -311,7 +311,7 @@ frente.
 ## Licencia y créditos
 
 - Autor: **Juan Gabriel Soto** ([@juan5440](https://github.com/juan5440)).
-- Licencia: **PolyForm Noncommercial 1.0.0** (ver [LICENSE](../LICENSE)). El
+- Licencia: **Apache 2.0 Noncommercial** (ver [LICENSE](../LICENSE)). El
   código es público (*source-available*), pero **no es software libre ni de
   código abierto**: puedes usar, copiar, modificar y redistribuir el programa
   para fines **no comerciales** (uso personal, estudio, investigación,
@@ -320,7 +320,7 @@ frente.
   **Cualquier uso comercial requiere autorización previa y por escrito del
   autor** (`juansoto1.4.94@gmail.com`).
 - La versión 1.0.0 se publicó bajo licencia MIT; la 1.1.0 y posteriores se
-  distribuyen con PolyForm Noncommercial 1.0.0.
+  distribuyen con Apache 2.0 Noncommercial.
 - Hecho en Rust: en Windows sin dependencias externas, solo la API de Windows
   (GDI+, PDH, IP Helper, bandeja del sistema, Registro); en Linux con `x11rb`,
   `tiny-skia`, `ab_glyph` y `libc` (ver [LINUX.md](LINUX.md)).

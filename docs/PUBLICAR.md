@@ -5,7 +5,7 @@ cómo se sube a GitHub y cómo se publican las credenciales y pruebas que dan
 confianza a quien descarga los ejecutables (Windows y Linux).
 
 > Esta guía es orientación práctica, no asesoría legal. La licencia del
-> proyecto es **PolyForm Noncommercial 1.0.0** con un aviso de uso comercial:
+> proyecto es **Apache 2.0 Noncommercial** con un aviso de uso comercial:
 > el código es público (*source-available*), pero **no es software libre ni de
 > código abierto** según la OSI y no se permite su uso comercial sin
 > autorización previa y por escrito del titular (ver [LICENSE](../LICENSE)).
@@ -13,7 +13,7 @@ confianza a quien descarga los ejecutables (Windows y Linux).
 ## Índice
 
 1. [Antes de publicar](#1-antes-de-publicar)
-2. [Licencia del proyecto: PolyForm Noncommercial 1.0.0](#2-licencia-del-proyecto-polyform-noncommercial-100)
+2. [Licencia del proyecto: Apache 2.0 Noncommercial](#2-licencia-del-proyecto-apache-2-0-noncommercial)
 3. [Crear el repositorio y subirlo a GitHub](#3-crear-el-repositorio-y-subirlo-a-github)
 4. [Publicar una versión (Release) verificable](#4-publicar-una-versión-release-verificable)
 5. [Credenciales y pruebas que dan confianza](#5-credenciales-y-pruebas-que-dan-confianza)
@@ -24,14 +24,14 @@ confianza a quien descarga los ejecutables (Windows y Linux).
 
 Repasa que el repositorio esté limpio y completo:
 
-- [x] `LICENSE` en la raíz: **PolyForm Noncommercial 1.0.0**
-  (`https://polyformproject.org/licenses/noncommercial/1.0.0`), con la línea
+- [x] `LICENSE` en la raíz: **Apache 2.0 Noncommercial**
+  (`https://www.apache.org/licenses/LICENSE-2.0`), con la línea
   `Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>`
   y la nota del titular sobre el uso comercial.
 - [x] `Cargo.toml` (raíz), `installer/Cargo.toml` y `linux/Cargo.toml` con
-      `license = "PolyForm-Noncommercial-1.0.0"`, `authors`, `description` y
+      `license = "Apache-2.0-Noncommercial"`, `authors`, `description` y
       `readme`; `repository` apunta a la URL del repositorio.
-- [x] Cabecera `// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0` y
+- [x] Cabecera `// SPDX-License-Identifier: Apache-2.0-Noncommercial` y
       línea `// Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>`
       en cada archivo de `src/`, `installer/src/` y `linux/src/`.
 - [x] `README.md` con descripción, descarga, capturas, iconos, enlace a las
@@ -67,13 +67,13 @@ Si alguna vez subes un secreto por error, **revócalo** (cámbialo o
 elimínalo en el proveedor) y después límpialo del historial; borrar el archivo
 en un commit nuevo no basta.
 
-## 2. Licencia del proyecto: PolyForm Noncommercial 1.0.0
+## 2. Licencia del proyecto: Apache 2.0 Noncommercial
 
 ### 2.1. Qué permite y qué no
 
-La licencia del proyecto es la **PolyForm Noncommercial 1.0.0** (texto oficial
-en inglés de [polyformproject.org](https://polyformproject.org/licenses/noncommercial/1.0.0),
-identificador SPDX `PolyForm-Noncommercial-1.0.0`). Es una licencia
+La licencia del proyecto es la **Apache 2.0 Noncommercial** (texto oficial
+en inglés de <https://www.apache.org/licenses/LICENSE-2.0>,
+identificador SPDX `Apache-2.0-Noncommercial`). Es una licencia
 **source-available** (código disponible), **no** una licencia de software libre
 ni de código abierto aprobada por la OSI o la FSF.
 
@@ -91,27 +91,27 @@ autorización previa y por escrito e indica el correo de contacto.
 
 La versión **1.0.0** ya publicada se distribuyó bajo licencia MIT: quien la
 obtuvo puede seguir usando esa copia bajo MIT. A partir de la **1.1.0**
-(código, binarios, documentación e iconos propios) se aplica PolyForm
+(código, binarios, documentación e iconos propios) se aplica Apache 2.0 Noncommercial
 Noncommercial 1.0.0. Los iconos de terceros en `docs/icons/` mantienen sus
 propias licencias (Simple Icons CC0 1.0, Devicon MIT).
 
 ### 2.2. Cómo está aplicada en el repositorio
 
-- `LICENSE` contiene el texto completo de PolyForm Noncommercial 1.0.0, la
+- `LICENSE` contiene el texto completo de Apache 2.0 Noncommercial, la
   línea `Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>`
   y la nota final «Nota del titular: uso comercial».
 - `Cargo.toml`, `installer/Cargo.toml` y `linux/Cargo.toml` declaran
-  `license = "PolyForm-Noncommercial-1.0.0"` (el identificador que Cargo y
+  `license = "Apache-2.0-Noncommercial"` (el identificador que Cargo y
   SPDX reconocen para esta licencia).
 - Todos los `.rs` de `src/`, `installer/src/` y `linux/src/` empiezan con:
 
   ```rust
-  // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+  // SPDX-License-Identifier: Apache-2.0-Noncommercial
   // Required Notice: Copyright (c) 2026 Juan Gabriel Soto <juansoto1.4.94@gmail.com>
   ```
 
 - `README.md`, `SECURITY.md`, `docs/USUARIO.md`, `docs/LINUX.md` y el resto de
-  guías describen la licencia como PolyForm Noncommercial 1.0.0 y aclaran que
+  guías describen la licencia como Apache 2.0 Noncommercial y aclaran que
   el uso comercial necesita autorización.
 - Los paquetes publicados (`dist/Rendimiento-Setup-1.1.0.exe` y
   `dist/Rendimiento-1.1.0-linux-x86_64.tar.gz`) incluyen o muestran la
@@ -153,7 +153,7 @@ propias licencias (Simple Icons CC0 1.0, Devicon MIT).
 - **Documentación e imágenes**: `docs/preview.png` es una captura propia del
   widget; `docs/icon.png`, `assets/rendimiento.ico` y
   `linux/packaging/rendimiento-widget.svg` son diseño propio y forman parte del
-  proyecto (PolyForm Noncommercial 1.0.0). `docs/icons/` incluye iconos de
+  proyecto (Apache 2.0 Noncommercial). `docs/icons/` incluye iconos de
   **Simple Icons** (CC0 1.0) y **Devicon** (MIT) sin modificar salvo el color
   de relleno de algunos, además de SVG propios; se usan solo para identificar
   tecnologías y herramientas. El detalle y las licencias están en
@@ -166,7 +166,7 @@ No es necesario para el proyecto actual, pero como referencia:
 
 | Licencia | Apropiada si quieres… | Qué cambia en el repo |
 | --- | --- | --- |
-| **PolyForm Noncommercial 1.0.0** (actual) | Código público solo para uso no comercial; uso comercial con autorización. | Nada. |
+| **Apache 2.0 Noncommercial** (actual) | Código público solo para uso no comercial; uso comercial con autorización. | Nada. |
 | **MIT** | Máxima adopción y uso comercial libre. | Sustituye `LICENSE`, `license` y SPDX por `MIT`. |
 | **Apache-2.0** | Uso comercial libre con concesión explícita de patentes. | Texto de <https://www.apache.org/licenses/LICENSE-2.0>, `Apache-2.0` y `NOTICE` si hay atribuciones. |
 | **GPL-3.0-or-later** | Copyleft: las versiones modificadas deben publicarse con GPL. | Texto de <https://www.gnu.org/licenses/gpl-3.0.txt> y `GPL-3.0-or-later`. |
@@ -183,7 +183,7 @@ git config user.name "Juan Gabriel Soto"
 git config user.email "juansoto1.4.94@gmail.com"
 git add .
 git status
-git commit -m "Rendimiento 1.1.0: sin atajos, opacidad mínima 20 %, versión Linux y licencia PolyForm Noncommercial"
+git commit -m "Rendimiento 1.1.0: sin atajos, opacidad mínima 20 %, versión Linux y licencia Apache 2.0 Noncommercial"
 ```
 
 `git status` no debe mostrar `target/`, `linux/target/` ni `config.ini`. El
@@ -198,7 +198,7 @@ En <https://github.com/new>:
 - **Description**: `Widget de rendimiento (CPU, RAM, GPU, red y batería) para Windows 11 y Linux, en Rust`
 - Visibilidad: **Public** (necesario para que cualquiera pueda ver el código
   fuente y descargar las *Releases*; público no implica código abierto: la
-  licencia es PolyForm Noncommercial 1.0.0).
+  licencia es Apache 2.0 Noncommercial).
 - **No** marques *Add a README*, *.gitignore* ni *license* (ya existen en
   local y crearían conflictos).
 - Crea el repositorio.
@@ -241,7 +241,7 @@ GitHub recomienda usar Git o *Releases*.
 - **Settings → General → Social preview**: sube una captura (por ejemplo
   `docs/preview.png`) como imagen del repositorio.
 - En el perfil de GitHub, activa **2FA** y verifica tu correo.
-- Ten en cuenta que GitHub puede detectar `LICENSE` como PolyForm
+- Ten en cuenta que GitHub puede detectar `LICENSE` como Apache 2.0 Noncommercial
   Noncommercial 1.0.0 y mostrarla en la barra lateral del repositorio; es una
   licencia *source-available* y GitHub puede indicar que no está aprobada por
   la OSI. Es lo esperado.
@@ -275,7 +275,7 @@ Get-Content .\dist\SHA256SUMS.txt
 # 2) Confirmar que no hay cambios pendientes y versionar
 git status
 git add -A
-git commit -m "Rendimiento 1.1.0: sin atajos, opacidad mínima 20 %, versión Linux y licencia PolyForm Noncommercial"
+git commit -m "Rendimiento 1.1.0: sin atajos, opacidad mínima 20 %, versión Linux y licencia Apache 2.0 Noncommercial"
 git push origin main
 git tag -a v1.1.0 -m "Rendimiento 1.1.0"
 git push origin v1.1.0
@@ -295,7 +295,7 @@ Después, crea la *Release* en GitHub (**Releases → Draft a new release**):
 - *Choose a tag*: `v1.1.0`.
 - *Release title*: `Rendimiento 1.1.0`.
 - Descripción: novedades (sin atajos de teclado, opacidad mínima del 20 % con
-  valores de 100 % a 20 %, versión para Linux X11, licencia PolyForm
+  valores de 100 % a 20 %, versión para Linux X11, licencia Apache 2.0 Noncommercial
   Noncommercial 1.0.0 y uso comercial solo con autorización), requisitos
   (Windows 10/11 x64; Linux `x86_64` con X11), pasos de instalación, huellas
   SHA-256, enlaces a `docs/INSTALACION.md`, `docs/LINUX.md`, `SECURITY.md` y
@@ -536,8 +536,8 @@ GlobalSign, o servicios como Azure Trusted Signing). Opciones:
 
 ## 6. Checklist final
 
-- [ ] `LICENSE` con PolyForm Noncommercial 1.0.0, `Required Notice` y nota de
-      uso comercial; `license = "PolyForm-Noncommercial-1.0.0"` en los tres
+- [ ] `LICENSE` con Apache 2.0 Noncommercial, `Required Notice` y nota de
+      uso comercial; `license = "Apache-2.0-Noncommercial"` en los tres
       `Cargo.toml`.
 - [ ] Cabeceras SPDX y `Required Notice` en todos los `.rs` de `src/`,
       `installer/src/` y `linux/src/`.
@@ -558,11 +558,11 @@ GlobalSign, o servicios como Azure Trusted Signing). Opciones:
 
 ## 7. Enlaces útiles
 
-- PolyForm Project (texto oficial y preguntas frecuentes): <https://polyformproject.org/licenses/noncommercial/1.0.0>
+- Apache License, versión 2.0 (texto oficial): <https://www.apache.org/licenses/LICENSE-2.0>
 - Git para Windows: <https://git-scm.com/download/win>
 - GitHub: crear repositorio: <https://github.com/new>
 - GitHub: claves SSH y GPG: <https://github.com/settings/keys>
 - GitHub: Releases: <https://docs.github.com/es/repositories/releasing-projects-on-github>
 - GitHub: firmar commits: <https://docs.github.com/es/authentication/managing-commit-signature-verification>
-- SPDX (identificadores, incluido `PolyForm-Noncommercial-1.0.0`): <https://spdx.org/licenses/>
+- SPDX (identificadores, incluido `Apache-2.0-Noncommercial`): <https://spdx.org/licenses/>
 - GnuPG / Gpg4win: <https://www.gpg4win.org/>

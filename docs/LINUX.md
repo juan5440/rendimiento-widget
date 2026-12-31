@@ -480,7 +480,7 @@ Rendimiento-1.1.0-linux-x86_64/
 ├─ rendimiento-widget.desktop.in     Plantilla del lanzador (0644)
 ├─ rendimiento-widget.svg            Icono de la aplicación (0644)
 ├─ LEEME.txt                         Guía rápida (0644)
-└─ LICENSE                           PolyForm Noncommercial 1.0.0 (0644)
+└─ LICENSE                           Apache 2.0 Noncommercial (0644)
 ```
 
 Rutas tras instalar (por defecto):
@@ -575,7 +575,7 @@ widget como el mismo usuario de la sesión gráfica.
 
 ## 17. Licencia
 
-**PolyForm Noncommercial 1.0.0** © 2026 Juan Gabriel Soto
+**Apache 2.0 Noncommercial** © 2026 Juan Gabriel Soto
 ([@juan5440](https://github.com/juan5440)). Consulta
 [LICENSE](../LICENSE).
 
@@ -588,7 +588,7 @@ widget como el mismo usuario de la sesión gráfica.
   autor** (licencia comercial): escribe a `juansoto1.4.94@gmail.com` indicando
   el uso previsto.
 - La versión 1.0.0 se publicó bajo licencia MIT; a partir de la 1.1.0 se aplica
-  PolyForm Noncommercial 1.0.0.
+  Apache 2.0 Noncommercial.
 - Los iconos de terceros en `docs/icons/` mantienen sus propias licencias y
   marcas (ver [docs/icons/LEEME.md](icons/LEEME.md)); el icono propio de la
   aplicación (`linux/packaging/rendimiento-widget.svg`) forma parte del
